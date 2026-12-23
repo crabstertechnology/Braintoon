@@ -1,0 +1,780 @@
+{
+  "logo": "/assets/brand/braintoon-logo.webp",
+  "heroFallback": "/assets/brand/hero-showcase.webp",
+  "books": [
+    {
+      "id": "01",
+      "title": "SMS EDUCOMICS",
+      "rawTitle": "SMS EDUCOMICS — SAMPLE",
+      "category": "Educational Comic · Manga · Multi-subject Learning",
+      "description": "A manga-based educational storytelling project designed around the Class 10 syllabus, combining academic subjects with narrative, characters, challenges and discovery.",
+      "cover": "/assets/covers/book-01-cover.webp",
+      "pages": [
+        "/assets/covers/book-01-cover.webp",
+        "/assets/books/book-01/page-02.webp",
+        "/assets/books/book-01/page-03.webp",
+        "/assets/books/book-01/page-04.webp",
+        "/assets/books/book-01/page-05.webp",
+        "/assets/books/book-01/page-06.webp",
+        "/assets/books/book-01/page-07.webp",
+        "/assets/books/book-01/page-08.webp",
+        "/assets/books/book-01/page-09.webp",
+        "/assets/books/book-01/page-10.webp",
+        "/assets/books/book-01/page-11.webp"
+      ],
+      "pageCount": 11
+    },
+    {
+      "id": "02",
+      "title": "GEO-HEROES COMICS",
+      "rawTitle": "GEO-HEROES COMICS — SAMPLE",
+      "category": "Educational Comic · Geography · Adventure",
+      "description": "A reimagining of the Class 6 Geography syllabus as an adventure story in which geographical concepts become part of the characters’ abilities and challenges.",
+      "cover": "/assets/covers/book-02-cover.webp",
+      "pages": [
+        "/assets/covers/book-02-cover.webp",
+        "/assets/books/book-02/page-02.webp",
+        "/assets/books/book-02/page-03.webp",
+        "/assets/books/book-02/page-04.webp",
+        "/assets/books/book-02/page-05.webp",
+        "/assets/books/book-02/page-06.webp",
+        "/assets/books/book-02/page-07.webp",
+        "/assets/books/book-02/page-08.webp",
+        "/assets/books/book-02/page-09.webp",
+        "/assets/books/book-02/page-10.webp",
+        "/assets/books/book-02/page-11.webp"
+      ],
+      "pageCount": 11
+    },
+    {
+      "id": "03",
+      "title": "LEDGER OF STUPID",
+      "rawTitle": "LEDGER OF STUPID — SAMPLE",
+      "category": "Educational Comic · Physics · Humour",
+      "description": "A physics-focused comic experience presented through the fictional Physics House Studio, using humour, characters and visual situations to explore physical laws and concepts.",
+      "cover": "/assets/covers/book-03-cover.webp",
+      "pages": [
+        "/assets/books/book-03/page-01.webp",
+        "/assets/books/book-03/page-02.webp",
+        "/assets/books/book-03/page-03.webp",
+        "/assets/books/book-03/page-04.webp",
+        "/assets/books/book-03/page-05.webp",
+        "/assets/books/book-03/page-06.webp",
+        "/assets/books/book-03/page-07.webp",
+        "/assets/books/book-03/page-08.webp",
+        "/assets/books/book-03/page-09.webp",
+        "/assets/books/book-03/page-10.webp",
+        "/assets/books/book-03/page-11.webp"
+      ],
+      "pageCount": 11
+    },
+    {
+      "id": "04",
+      "title": "RAJENDRA CHOLA: RISE OF THE OCEAN KING",
+      "rawTitle": "RAJENDRA CHOLA: RISE OF THE OCEAN KING — SAMPLE",
+      "category": "Historical · Cultural · Sequential Storytelling",
+      "description": "A historical visual narrative centered on Rajendra Chola, beginning with his childhood, education and physical training and developing toward his rise as a ruler.",
+      "cover": "/assets/covers/book-04-cover.webp",
+      "pages": [
+        "/assets/books/book-04/page-01.webp",
+        "/assets/books/book-04/page-02.webp",
+        "/assets/books/book-04/page-03.webp",
+        "/assets/books/book-04/page-04.webp",
+        "/assets/books/book-04/page-05.webp",
+        "/assets/books/book-04/page-06.webp",
+        "/assets/books/book-04/page-07.webp",
+        "/assets/books/book-04/page-08.webp",
+        "/assets/books/book-04/page-09.webp",
+        "/assets/books/book-04/page-10.webp",
+        "/assets/books/book-04/page-11.webp"
+      ],
+      "pageCount": 11
+    },
+    {
+      "id": "05",
+      "title": "THE PATIENT WHO COULDN’T BREATHE",
+      "rawTitle": "THE PATIENT WHO COULDN’T BREATHE — SAMPLE",
+      "category": "Medical Comic · Respiratory Physiology · Clinical Reasoning",
+      "description": "A medical educational comic following a patient experiencing breathing difficulty while using a mystery-driven narrative to explore asthma, respiratory physiology and clinical reasoning.",
+      "cover": "/assets/covers/book-05-cover.webp",
+      "pages": [
+        "/assets/books/book-05/page-01.webp",
+        "/assets/books/book-05/page-02.webp",
+        "/assets/books/book-05/page-03.webp",
+        "/assets/books/book-05/page-04.webp",
+        "/assets/books/book-05/page-05.webp",
+        "/assets/books/book-05/page-06.webp",
+        "/assets/books/book-05/page-07.webp",
+        "/assets/books/book-05/page-08.webp",
+        "/assets/books/book-05/page-09.webp",
+        "/assets/books/book-05/page-10.webp",
+        "/assets/books/book-05/page-11.webp"
+      ],
+      "pageCount": 11
+    },
+    {
+      "id": "06",
+      "title": "THE STAR THAT WAS BORN YESTERDAY",
+      "rawTitle": "THE STAR THAT WAS BORN YESTERDAY — SAMPLE",
+      "category": "Science Storytelling · Astronomy · Discovery",
+      "description": "A science storytelling comic built around astronomy and the idea that observing distant light means observing an earlier state of the universe.",
+      "cover": "/assets/covers/book-06-cover.webp",
+      "pages": [
+        "/assets/books/book-06/page-01.webp",
+        "/assets/books/book-06/page-02.webp",
+        "/assets/books/book-06/page-03.webp",
+        "/assets/books/book-06/page-04.webp",
+        "/assets/books/book-06/page-05.webp",
+        "/assets/books/book-06/page-06.webp",
+        "/assets/books/book-06/page-07.webp",
+        "/assets/books/book-06/page-08.webp",
+        "/assets/books/book-06/page-09.webp",
+        "/assets/books/book-06/page-10.webp",
+        "/assets/books/book-06/page-11.webp"
+      ],
+      "pageCount": 11
+    },
+    {
+      "id": "07",
+      "title": "THE SECRET MAP",
+      "rawTitle": "THE SECRET MAP — SAMPLE",
+      "category": "Adventure · Educational Comic · Exploration",
+      "description": "An adventure-driven educational comic built around exploration, clues, maps, puzzles and discovery.",
+      "cover": "/assets/covers/book-07-cover.webp",
+      "pages": [
+        "/assets/books/book-07/page-01.webp",
+        "/assets/books/book-07/page-02.webp",
+        "/assets/books/book-07/page-03.webp",
+        "/assets/books/book-07/page-04.webp",
+        "/assets/books/book-07/page-05.webp",
+        "/assets/books/book-07/page-06.webp",
+        "/assets/books/book-07/page-07.webp",
+        "/assets/books/book-07/page-08.webp",
+        "/assets/books/book-07/page-09.webp",
+        "/assets/books/book-07/page-10.webp",
+        "/assets/books/book-07/page-11.webp"
+      ],
+      "pageCount": 11
+    },
+    {
+      "id": "08",
+      "title": "THE BOY IN THE NEXT ROOM",
+      "rawTitle": "THE BOY IN THE NEXT ROOM — SAMPLE",
+      "category": "Psychological Horror · Suspense · Narrative",
+      "description": "A psychological horror narrative built around a boy, an unsettling room and the recurring sound of a knock.",
+      "cover": "/assets/covers/book-08-cover.webp",
+      "pages": [
+        "/assets/books/book-08/page-01.webp",
+        "/assets/books/book-08/page-02.webp",
+        "/assets/books/book-08/page-03.webp",
+        "/assets/books/book-08/page-04.webp",
+        "/assets/books/book-08/page-05.webp",
+        "/assets/books/book-08/page-06.webp",
+        "/assets/books/book-08/page-07.webp",
+        "/assets/books/book-08/page-08.webp",
+        "/assets/books/book-08/page-09.webp",
+        "/assets/books/book-08/page-10.webp",
+        "/assets/books/book-08/page-11.webp"
+      ],
+      "pageCount": 11
+    },
+    {
+      "id": "09",
+      "title": "THE CROWD INSIDE MY HEAD",
+      "rawTitle": "THE CROWD INSIDE MY HEAD — SAMPLE",
+      "category": "Psychoeducation · Psychology · Social Comparison",
+      "description": "A psychoeducation comic exploring self-image, comparison and the internal pressure created by observing how others appear to perform, achieve or fit in.",
+      "cover": "/assets/covers/book-09-cover.webp",
+      "pages": [
+        "/assets/books/book-09/page-01.webp",
+        "/assets/books/book-09/page-02.webp",
+        "/assets/books/book-09/page-03.webp",
+        "/assets/books/book-09/page-04.webp",
+        "/assets/books/book-09/page-05.webp",
+        "/assets/books/book-09/page-06.webp",
+        "/assets/books/book-09/page-07.webp",
+        "/assets/books/book-09/page-08.webp",
+        "/assets/books/book-09/page-09.webp",
+        "/assets/books/book-09/page-10.webp",
+        "/assets/books/book-09/page-11.webp"
+      ],
+      "pageCount": 11
+    },
+    {
+      "id": "10",
+      "title": "THE HOUSE THAT REMEMBERS",
+      "rawTitle": "THE HOUSE THAT REMEMBERS — SAMPLE",
+      "category": "Psychological Mystery · Horror · Memory",
+      "description": "A psychological mystery/horror comic centered on a house, memory and a return to a place carrying traces of the past.",
+      "cover": "/assets/covers/book-10-cover.webp",
+      "pages": [
+        "/assets/books/book-10/page-01.webp",
+        "/assets/books/book-10/page-02.webp",
+        "/assets/books/book-10/page-03.webp",
+        "/assets/books/book-10/page-04.webp",
+        "/assets/books/book-10/page-05.webp",
+        "/assets/books/book-10/page-06.webp",
+        "/assets/books/book-10/page-07.webp",
+        "/assets/books/book-10/page-08.webp",
+        "/assets/books/book-10/page-09.webp",
+        "/assets/books/book-10/page-10.webp",
+        "/assets/books/book-10/page-11.webp"
+      ],
+      "pageCount": 11
+    },
+    {
+      "id": "11",
+      "title": "FRUIT OF THE GHOST",
+      "rawTitle": "FRUIT OF THE GHOST — SAMPLE",
+      "category": "Folklore-inspired · Fantasy · Cultural Narrative",
+      "description": "A narrative story set around an old tale associated with the Sahyadri Forest, presented through a child character and an atmospheric supernatural visual language.",
+      "cover": "/assets/covers/book-11-cover.webp",
+      "pages": [
+        "/assets/books/book-11/page-01.webp",
+        "/assets/books/book-11/page-02.webp",
+        "/assets/books/book-11/page-03.webp",
+        "/assets/books/book-11/page-04.webp",
+        "/assets/books/book-11/page-05.webp",
+        "/assets/books/book-11/page-06.webp",
+        "/assets/books/book-11/page-07.webp",
+        "/assets/books/book-11/page-08.webp",
+        "/assets/books/book-11/page-09.webp",
+        "/assets/books/book-11/page-10.webp",
+        "/assets/books/book-11/page-11.webp"
+      ],
+      "pageCount": 11
+    },
+    {
+      "id": "12",
+      "title": "அந்த ஊரில் யாரும் வயதாகவில்லை",
+      "rawTitle": "அந்த ஊரில் யாரும் வயதாகவில்லை — SAMPLE",
+      "category": "Tamil Storytelling · Cultural Setting · Mystery",
+      "description": "A Tamil-language mystery narrative beginning with a journey into a remote village, where documentary observation and a historical photograph become significant to the story.",
+      "cover": "/assets/covers/book-12-cover.webp",
+      "pages": [
+        "/assets/books/book-12/page-01.webp",
+        "/assets/books/book-12/page-02.webp",
+        "/assets/books/book-12/page-03.webp",
+        "/assets/books/book-12/page-04.webp",
+        "/assets/books/book-12/page-05.webp",
+        "/assets/books/book-12/page-06.webp",
+        "/assets/books/book-12/page-07.webp",
+        "/assets/books/book-12/page-08.webp",
+        "/assets/books/book-12/page-09.webp",
+        "/assets/books/book-12/page-10.webp",
+        "/assets/books/book-12/page-11.webp"
+      ],
+      "pageCount": 11
+    },
+    {
+      "id": "13",
+      "title": "THE LATENT INGEST",
+      "rawTitle": "THE LATENT INGEST — SAMPLE",
+      "category": "Educational Comic · Food Science · Nutrition",
+      "description": "An interactive educational comic and activity book exploring what food can hide, including salt, sugar, preservatives, nutrition labels and food-detective challenges.",
+      "cover": "/assets/covers/book-13-cover.webp",
+      "pages": [
+        "/assets/covers/book-13-cover.webp",
+        "/assets/books/book-13/page-02.webp",
+        "/assets/books/book-13/page-03.webp",
+        "/assets/books/book-13/page-04.webp",
+        "/assets/books/book-13/page-05.webp",
+        "/assets/books/book-13/page-06.webp",
+        "/assets/books/book-13/page-07.webp",
+        "/assets/books/book-13/page-08.webp",
+        "/assets/books/book-13/page-09.webp"
+      ],
+      "pageCount": 9
+    },
+    {
+      "id": "14",
+      "title": "THE RED LINE",
+      "rawTitle": "THE RED LINE — SAMPLE",
+      "category": "Educational Comic · Safety · Boundaries",
+      "description": "A source-faithful educational comic sample about personal boundaries, safety and recognizing a line that should not be crossed.",
+      "cover": "/assets/covers/book-14-cover.webp",
+      "pages": [
+        "/assets/covers/book-14-cover.webp",
+        "/assets/books/book-14/page-02.webp",
+        "/assets/books/book-14/page-03.webp",
+        "/assets/books/book-14/page-04.webp",
+        "/assets/books/book-14/page-05.webp",
+        "/assets/books/book-14/page-06.webp",
+        "/assets/books/book-14/page-07.webp",
+        "/assets/books/book-14/page-08.webp",
+        "/assets/books/book-14/page-09.webp",
+        "/assets/books/book-14/page-10.webp",
+        "/assets/books/book-14/page-11.webp"
+      ],
+      "pageCount": 11
+    },
+    {
+      "id": "15",
+      "title": "THE CASE OF THE MISSING TRUTH",
+      "rawTitle": "THE CASE OF THE MISSING TRUTH — SAMPLE",
+      "category": "Comic Sample · Mystery · Discovery",
+      "description": "Sample edition from the supplied source PDF, presented as an actual digital-book sample with 9 source pages.",
+      "cover": "/assets/covers/book-15-cover.webp",
+      "pages": [
+        "/assets/covers/book-15-cover.webp",
+        "/assets/books/book-15/page-02.webp",
+        "/assets/books/book-15/page-03.webp",
+        "/assets/books/book-15/page-04.webp",
+        "/assets/books/book-15/page-05.webp",
+        "/assets/books/book-15/page-06.webp",
+        "/assets/books/book-15/page-07.webp",
+        "/assets/books/book-15/page-08.webp",
+        "/assets/books/book-15/page-09.webp"
+      ],
+      "pageCount": 9
+    },
+    {
+      "id": "16",
+      "title": "THE LINE",
+      "rawTitle": "THE LINE — SAMPLE",
+      "category": "Comic Sample · Visual Narrative · Choice",
+      "description": "Sample edition from the supplied source PDF, presented as an actual digital-book sample with 9 source pages.",
+      "cover": "/assets/covers/book-16-cover.webp",
+      "pages": [
+        "/assets/covers/book-16-cover.webp",
+        "/assets/books/book-16/page-02.webp",
+        "/assets/books/book-16/page-03.webp",
+        "/assets/books/book-16/page-04.webp",
+        "/assets/books/book-16/page-05.webp",
+        "/assets/books/book-16/page-06.webp",
+        "/assets/books/book-16/page-07.webp",
+        "/assets/books/book-16/page-08.webp",
+        "/assets/books/book-16/page-09.webp"
+      ],
+      "pageCount": 9
+    },
+    {
+      "id": "17",
+      "title": "THE STARTUP JOURNEY",
+      "rawTitle": "THE STARTUP JOURNEY — SAMPLE",
+      "category": "Comic Sample · Innovation · Problem Solving",
+      "description": "Sample edition from the supplied source PDF, presented as an actual digital-book sample with 11 source pages.",
+      "cover": "/assets/covers/book-17-cover.webp",
+      "pages": [
+        "/assets/covers/book-17-cover.webp",
+        "/assets/books/book-17/page-02.webp",
+        "/assets/books/book-17/page-03.webp",
+        "/assets/books/book-17/page-04.webp",
+        "/assets/books/book-17/page-05.webp",
+        "/assets/books/book-17/page-06.webp",
+        "/assets/books/book-17/page-07.webp",
+        "/assets/books/book-17/page-08.webp",
+        "/assets/books/book-17/page-09.webp",
+        "/assets/books/book-17/page-10.webp",
+        "/assets/books/book-17/page-11.webp"
+      ],
+      "pageCount": 11
+    },
+    {
+      "id": "18",
+      "title": "THE TAX FILES",
+      "rawTitle": "THE TAX FILES — SAMPLE",
+      "category": "Comic Sample · Civic Learning · Investigation",
+      "description": "Sample edition from the supplied source PDF, presented as an actual digital-book sample with 11 source pages.",
+      "cover": "/assets/covers/book-18-cover.webp",
+      "pages": [
+        "/assets/covers/book-18-cover.webp",
+        "/assets/books/book-18/page-02.webp",
+        "/assets/books/book-18/page-03.webp",
+        "/assets/books/book-18/page-04.webp",
+        "/assets/books/book-18/page-05.webp",
+        "/assets/books/book-18/page-06.webp",
+        "/assets/books/book-18/page-07.webp",
+        "/assets/books/book-18/page-08.webp",
+        "/assets/books/book-18/page-09.webp",
+        "/assets/books/book-18/page-10.webp",
+        "/assets/books/book-18/page-11.webp"
+      ],
+      "pageCount": 11
+    },
+    {
+      "id": "19",
+      "title": "THE PRICE TAG",
+      "rawTitle": "THE PRICE TAG — SAMPLE",
+      "category": "Comic · Money · Life Choices",
+      "description": "A visual comic about money, wants, debt, time and the things that cannot be bought.",
+      "cover": "/assets/covers/book-19-cover.webp",
+      "pages": [
+        "/assets/covers/book-19-cover.webp",
+        "/assets/books/book-19/page-02.webp",
+        "/assets/books/book-19/page-03.webp",
+        "/assets/books/book-19/page-04.webp",
+        "/assets/books/book-19/page-05.webp",
+        "/assets/books/book-19/page-06.webp",
+        "/assets/books/book-19/page-07.webp",
+        "/assets/books/book-19/page-08.webp",
+        "/assets/books/book-19/page-09.webp",
+        "/assets/books/book-19/page-10.webp",
+        "/assets/books/book-19/page-11.webp",
+        "/assets/books/book-19/page-12.webp",
+        "/assets/books/book-19/page-13.webp",
+        "/assets/books/book-19/page-14.webp"
+      ],
+      "pageCount": 14
+    },
+    {
+      "id": "20",
+      "title": "धरती पर भिखारी बनकर आया देवता",
+      "rawTitle": "धरती पर भिखारी बनकर आया देवता — SAMPLE",
+      "category": "Hindi Comic · Folklore · Moral Storytelling",
+      "description": "A Hindi visual storytelling project about a deity who comes to earth in the form of a beggar, using the supplied temple, palace and gratitude comic imagery.",
+      "cover": "/assets/covers/book-20-cover.webp",
+      "pages": [
+        "/assets/covers/book-20-cover.webp",
+        "/assets/books/book-20/page-02.webp",
+        "/assets/books/book-20/page-03.webp",
+        "/assets/books/book-20/page-04.webp",
+        "/assets/books/book-20/page-05.webp",
+        "/assets/books/book-20/page-06.webp",
+        "/assets/books/book-20/page-07.webp",
+        "/assets/books/book-20/page-08.webp",
+        "/assets/books/book-20/page-09.webp",
+        "/assets/books/book-20/page-10.webp",
+        "/assets/books/book-20/page-11.webp",
+        "/assets/books/book-20/page-12.webp"
+      ],
+      "pageCount": 12
+    },
+    {
+      "id": "21",
+      "title": "INVENT: WATER, WIND & WINGS",
+      "rawTitle": "INVENT: WATER, WIND & WINGS — SAMPLE",
+      "category": "Science · Engineering · Invention · Educational Comic",
+      "description": "An educational comic exploring water, wind, wings, science, engineering and invention through visual storytelling.",
+      "cover": "/assets/covers/book-21-cover.webp",
+      "pages": [
+        "/assets/covers/book-21-cover.webp",
+        "/assets/books/book-21/page-02.webp",
+        "/assets/books/book-21/page-03.webp",
+        "/assets/books/book-21/page-04.webp",
+        "/assets/books/book-21/page-05.webp",
+        "/assets/books/book-21/page-06.webp",
+        "/assets/books/book-21/page-07.webp",
+        "/assets/books/book-21/page-08.webp",
+        "/assets/books/book-21/page-09.webp",
+        "/assets/books/book-21/page-10.webp",
+        "/assets/books/book-21/page-11.webp"
+      ],
+      "pageCount": 11
+    },
+    {
+      "id": "22",
+      "title": "ಮಳೆ ಬರುವವರೆಗೂ",
+      "rawTitle": "ಮಳೆ ಬರುವವರೆಗೂ — SAMPLE",
+      "category": "Kannada Comic · Folklore · Moral Storytelling",
+      "description": "A Kannada-language visual storytelling comic presented as a complete sample from the supplied PDF.",
+      "cover": "/assets/covers/book-22-cover.webp",
+      "pages": [
+        "/assets/covers/book-22-cover.webp",
+        "/assets/books/book-22/page-02.webp",
+        "/assets/books/book-22/page-03.webp",
+        "/assets/books/book-22/page-04.webp",
+        "/assets/books/book-22/page-05.webp",
+        "/assets/books/book-22/page-06.webp",
+        "/assets/books/book-22/page-07.webp",
+        "/assets/books/book-22/page-08.webp",
+        "/assets/books/book-22/page-09.webp",
+        "/assets/books/book-22/page-10.webp",
+        "/assets/books/book-22/page-11.webp",
+        "/assets/books/book-22/page-12.webp",
+        "/assets/books/book-22/page-13.webp",
+        "/assets/books/book-22/page-14.webp",
+        "/assets/books/book-22/page-15.webp",
+        "/assets/books/book-22/page-16.webp",
+        "/assets/books/book-22/page-17.webp",
+        "/assets/books/book-22/page-18.webp",
+        "/assets/books/book-22/page-19.webp",
+        "/assets/books/book-22/page-20.webp"
+      ],
+      "pageCount": 20
+    },
+    {
+      "id": "23",
+      "title": "വിളക്ക് കാണിക്കുന്ന വഴി",
+      "rawTitle": "വിളക്ക് കാണിക്കുന്ന വഴി — SAMPLE",
+      "category": "Malayalam Comic · Folklore · Moral Storytelling",
+      "description": "A Malayalam-language visual storytelling comic presented as a complete sample from the supplied PDF.",
+      "cover": "/assets/covers/book-23-cover.webp",
+      "pages": [
+        "/assets/covers/book-23-cover.webp",
+        "/assets/books/book-23/page-02.webp",
+        "/assets/books/book-23/page-03.webp",
+        "/assets/books/book-23/page-04.webp",
+        "/assets/books/book-23/page-05.webp",
+        "/assets/books/book-23/page-06.webp",
+        "/assets/books/book-23/page-07.webp",
+        "/assets/books/book-23/page-08.webp",
+        "/assets/books/book-23/page-09.webp",
+        "/assets/books/book-23/page-10.webp",
+        "/assets/books/book-23/page-11.webp",
+        "/assets/books/book-23/page-12.webp",
+        "/assets/books/book-23/page-13.webp",
+        "/assets/books/book-23/page-14.webp",
+        "/assets/books/book-23/page-15.webp",
+        "/assets/books/book-23/page-16.webp",
+        "/assets/books/book-23/page-17.webp",
+        "/assets/books/book-23/page-18.webp",
+        "/assets/books/book-23/page-19.webp"
+      ],
+      "pageCount": 19
+    },
+    {
+      "id": "24",
+      "title": "వందసార్లు తలుపు తట్టిన మనిషి",
+      "rawTitle": "వందసార్లు తలుపు తట్టిన మనిషి — SAMPLE",
+      "category": "Telugu Comic · Life Choices · Moral Storytelling",
+      "description": "A Telugu-language visual storytelling comic presented as a complete sample from the supplied PDF.",
+      "cover": "/assets/covers/book-24-cover.webp",
+      "pages": [
+        "/assets/covers/book-24-cover.webp",
+        "/assets/books/book-24/page-02.webp",
+        "/assets/books/book-24/page-03.webp",
+        "/assets/books/book-24/page-04.webp",
+        "/assets/books/book-24/page-05.webp",
+        "/assets/books/book-24/page-06.webp",
+        "/assets/books/book-24/page-07.webp",
+        "/assets/books/book-24/page-08.webp",
+        "/assets/books/book-24/page-09.webp",
+        "/assets/books/book-24/page-10.webp",
+        "/assets/books/book-24/page-11.webp",
+        "/assets/books/book-24/page-12.webp",
+        "/assets/books/book-24/page-13.webp",
+        "/assets/books/book-24/page-14.webp",
+        "/assets/books/book-24/page-15.webp",
+        "/assets/books/book-24/page-16.webp",
+        "/assets/books/book-24/page-17.webp",
+        "/assets/books/book-24/page-18.webp",
+        "/assets/books/book-24/page-19.webp",
+        "/assets/books/book-24/page-20.webp"
+      ],
+      "pageCount": 20
+    },
+    {
+      "id": "25",
+      "title": "THE OCEAN’S HEARTBEAT",
+      "rawTitle": "THE OCEAN’S HEARTBEAT — SAMPLE",
+      "category": "Educational Comic · Oceanography · Earth Science",
+      "description": "A scientific visual-storytelling sample exploring ocean measurements, variables, coordinates, multivariable functions, derivatives and partial derivatives.",
+      "cover": "/assets/covers/book-25-cover.jpg",
+      "pages": [
+        "/assets/books/book-25/page-01.webp",
+        "/assets/books/book-25/page-02.webp",
+        "/assets/books/book-25/page-03.webp",
+        "/assets/books/book-25/page-04.webp",
+        "/assets/books/book-25/page-05.webp",
+        "/assets/books/book-25/page-06.webp",
+        "/assets/books/book-25/page-07.webp",
+        "/assets/books/book-25/page-08.webp",
+        "/assets/books/book-25/page-09.webp",
+        "/assets/books/book-25/page-10.webp",
+        "/assets/books/book-25/page-11.webp"
+      ],
+      "pageCount": 11
+    },
+    {
+      "id": "26",
+      "title": "THE WORLD HAS MORE THAN ONE DIRECTION",
+      "rawTitle": "THE WORLD HAS MORE THAN ONE DIRECTION — SAMPLE",
+      "category": "Educational Comic · Visual Storytelling · Mathematics and Reasoning",
+      "description": "A Visual Journey into Multivariable Calculus. Explore the complete 13-page sample in the BrainToon digital-book reader.",
+      "cover": "/assets/covers/book-26-cover.webp",
+      "pages": [
+        "/assets/covers/book-26-cover.webp",
+        "/assets/books/book-26/page-02.webp",
+        "/assets/books/book-26/page-03.webp",
+        "/assets/books/book-26/page-04.webp",
+        "/assets/books/book-26/page-05.webp",
+        "/assets/books/book-26/page-06.webp",
+        "/assets/books/book-26/page-07.webp",
+        "/assets/books/book-26/page-08.webp",
+        "/assets/books/book-26/page-09.webp",
+        "/assets/books/book-26/page-10.webp",
+        "/assets/books/book-26/page-11.webp",
+        "/assets/books/book-26/page-12.webp",
+        "/assets/books/book-26/page-13.webp"
+      ],
+      "pageCount": 13
+    },
+    {
+      "id": "27",
+      "title": "THE FALSE MINUTE",
+      "rawTitle": "THE FALSE MINUTE — SAMPLE",
+      "category": "Educational Comic · Visual Storytelling · Mathematics and Reasoning",
+      "description": "A Mystery of Evidence, Logic & Deception. Explore the complete 11-page sample in the BrainToon digital-book reader.",
+      "cover": "/assets/covers/book-27-cover.webp",
+      "pages": [
+        "/assets/covers/book-27-cover.webp",
+        "/assets/books/book-27/page-02.webp",
+        "/assets/books/book-27/page-03.webp",
+        "/assets/books/book-27/page-04.webp",
+        "/assets/books/book-27/page-05.webp",
+        "/assets/books/book-27/page-06.webp",
+        "/assets/books/book-27/page-07.webp",
+        "/assets/books/book-27/page-08.webp",
+        "/assets/books/book-27/page-09.webp",
+        "/assets/books/book-27/page-10.webp",
+        "/assets/books/book-27/page-11.webp"
+      ],
+      "pageCount": 11
+    }
+  ],
+  "orbitZero": {
+    "cover": "/assets/orbit-zero/orbit-zero-cover.webp",
+    "video": null
+  },
+  "technology": [
+    {
+      "id": "tech-01",
+      "kicker": "APP 01 — DEMO VIDEO",
+      "title": "BRAINTOON STORYVERSE",
+      "caption": "Actual internal working prototype demonstration.",
+      "video": null,
+      "poster": "/assets/tech/tech-poster-01.webp"
+    },
+    {
+      "id": "tech-02",
+      "kicker": "APP 02 — DEMO VIDEO",
+      "title": "BRAINTOON STORYTELLING INTELLIGENCE",
+      "caption": "Actual internal working prototype demonstration.",
+      "video": null,
+      "poster": "/assets/tech/tech-poster-02.webp"
+    }
+  ],
+  "motion": [
+    {
+      "id": "motion-03",
+      "label": "Visual / Art Style Reference Only",
+      "video": "/assets/motion/motion-03.mp4",
+      "poster": "/assets/motion/motion-poster-03.jpg",
+      "type": "style-reference"
+    },
+    {
+      "id": "motion-08",
+      "label": "Visual / Art Style Reference Only",
+      "video": "/assets/motion/motion-08.mp4",
+      "poster": "/assets/motion/motion-poster-08.webp",
+      "type": "motion-reference"
+    },
+    {
+      "id": "motion-09",
+      "label": "Visual / Art Style Reference Only",
+      "video": "/assets/motion/motion-09.mp4",
+      "poster": "/assets/motion/motion-poster-09.webp",
+      "type": "motion-reference"
+    }
+  ],
+  "outreach": [
+    {
+      "id": "outreach-01",
+      "src": "/assets/outreach/school-outreach-01.webp",
+      "alt": "School Outreach Documentation — Selavadi, Tamil Nadu",
+      "title": "School Outreach Documentation",
+      "location": "Selavadi, Tamil Nadu",
+      "date": "23 February 2026 · 09:58 AM",
+      "caption": "School campus documentation from the educational outreach programme."
+    },
+    {
+      "id": "outreach-02",
+      "src": "/assets/outreach/school-outreach-02.webp",
+      "alt": "Interactive Learning Session — Kapakamati, Tamil Nadu",
+      "title": "Interactive Learning Session",
+      "location": "Kapakamati, Tamil Nadu",
+      "date": "23 February 2026 · 10:35 AM",
+      "caption": "Students engaged in an interactive presentation and visual learning session."
+    },
+    {
+      "id": "outreach-03",
+      "src": "/assets/outreach/school-outreach-03.webp",
+      "alt": "Educational Presentation — Selavadi, Tamil Nadu",
+      "title": "Educational Presentation",
+      "location": "Selavadi, Tamil Nadu",
+      "date": "23 February 2026 · 11:17 AM",
+      "caption": "Classroom-based presentation with students participating in the session."
+    },
+    {
+      "id": "outreach-04",
+      "src": "/assets/outreach/school-outreach-04.webp",
+      "alt": "Universal Matriculation Hr. Sec. School — Thangayur, Tamil Nadu",
+      "title": "Universal Matriculation Hr. Sec. School",
+      "location": "Thangayur, Tamil Nadu",
+      "date": "23 February 2026 · 02:07 PM",
+      "caption": "School outreach documentation at Universal Matriculation Hr. Sec. School."
+    },
+    {
+      "id": "outreach-05",
+      "src": "/assets/outreach/school-outreach-05.webp",
+      "alt": "Student Engagement — Thangayur, Tamil Nadu",
+      "title": "Student Engagement",
+      "location": "Thangayur, Tamil Nadu",
+      "date": "23 February 2026",
+      "caption": "Interactive engagement with students during the school programme."
+    },
+    {
+      "id": "outreach-06",
+      "src": "/assets/outreach/school-outreach-06.webp",
+      "alt": "Student Participation — Thangayur, Tamil Nadu",
+      "title": "Student Participation",
+      "location": "Thangayur, Tamil Nadu",
+      "date": "23 February 2026",
+      "caption": "Students participating actively during the educational session."
+    }
+  ],
+  "proof": {
+    "trustSalem": [
+      {
+        "src": "/assets/proof/proof-img-01.webp",
+        "alt": "Trust outreach and visit in Salem, Tamil Nadu"
+      },
+      {
+        "src": "/assets/proof/proof-img-02.webp",
+        "alt": "Trust outreach and visit in Salem, Tamil Nadu"
+      }
+    ],
+    "ngoKozhikode": [
+      {
+        "src": "/assets/proof/proof-img-03.webp",
+        "alt": "NGO outreach visit at Hope Child Cancer Care Foundation, Kozhikode"
+      },
+      {
+        "src": "/assets/proof/proof-img-04.webp",
+        "alt": "NGO visit at Hope Child Cancer Care Foundation"
+      },
+      {
+        "src": "/assets/proof/proof-img-05.webp",
+        "alt": "Feedback from NGO outreach visit"
+      }
+    ],
+    "clientGracyVideos": [
+      {
+        "id": "gracy-vid-03",
+        "title": "Finished Product — Back",
+        "video": "/assets/proof/gracy-product-03.mp4"
+      },
+      {
+        "id": "gracy-vid-04",
+        "title": "Finished Product — Front",
+        "video": "/assets/proof/gracy-product-04.mp4"
+      }
+    ],
+    "clientGracyScreenshots": [
+      {
+        "src": "/assets/proof/proof-img-06.webp",
+        "alt": "Client Gracy feedback screenshot"
+      },
+      {
+        "src": "/assets/proof/proof-img-07.webp",
+        "alt": "Client Gracy follow-up feedback screenshot"
+      }
+    ],
+    "pilotNgp": {
+      "src": "/assets/proof/proof-img-08.webp",
+      "alt": "BrainToon pilot session at Dr NGP Arts and Science College"
+    }
+  },
+  "dpiitCert": "/assets/dpiit/dpiit-certificate-dipp252653.webp"
+}

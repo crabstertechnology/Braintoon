@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+*.local
+
+# Large original source bundle (>100MB GitHub limit; assets are already extracted in public/assets/)
+BrainToon Master Portfolio.html
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
