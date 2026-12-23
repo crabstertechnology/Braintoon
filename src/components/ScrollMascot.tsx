@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { X } from 'lucide-react';
 
 interface ScrollMascotProps {
   /** Hide politely while reading a book or viewing fullscreen media */
@@ -38,8 +37,8 @@ const COMIC_FACTS = [
 
 const FAST_SCROLL_LINES = [
   'Whoa—fast page flip! 💨',
-  'Slow down, my beret! 🎩',
-  'Zooming like speed lines!',
+  'Hold on, my fairy wings! 🧚‍♀️',
+  'Zooming like speed lines! ✨',
 ];
 
 export function ScrollMascot({ hidden = false }: ScrollMascotProps) {
@@ -48,7 +47,6 @@ export function ScrollMascot({ hidden = false }: ScrollMascotProps) {
   const [bubble, setBubble] = useState<string | null>(null);
   const [bubbleSide, setBubbleSide] = useState<'left' | 'right'>('left');
   const [mood, setMood] = useState<'normal' | 'happy' | 'blink' | 'surprised'>('normal');
-  const [dismissed, setDismissed] = useState(false);
 
   const factIndexRef = useRef(0);
   const hideTimerRef = useRef<number | undefined>(undefined);
@@ -72,7 +70,6 @@ export function ScrollMascot({ hidden = false }: ScrollMascotProps) {
 
   // Friendly greeting shortly after landing
   useEffect(() => {
-    if (dismissed) return;
     const t = window.setTimeout(() => {
       showBubble('Hi! Tap me for random comic facts! ✨', 4600, 'happy');
     }, 1500);
@@ -81,11 +78,10 @@ export function ScrollMascot({ hidden = false }: ScrollMascotProps) {
       window.clearTimeout(hideTimerRef.current);
       window.clearTimeout(moodTimerRef.current);
     };
-  }, [dismissed]);
+  }, []);
 
   // Subtle natural blink loop
   useEffect(() => {
-    if (dismissed) return;
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
@@ -109,11 +105,11 @@ export function ScrollMascot({ hidden = false }: ScrollMascotProps) {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
     };
-  }, [dismissed]);
+  }, []);
 
   // 60fps pure GPU translate3d touring path driven directly by scroll (ZERO React state per pixel!)
   useEffect(() => {
-    if (dismissed || hidden) return;
+    if (hidden) return;
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
@@ -228,7 +224,7 @@ export function ScrollMascot({ hidden = false }: ScrollMascotProps) {
       window.removeEventListener('resize', onResize);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
-  }, [dismissed, hidden]);
+  }, [hidden]);
 
   const handleTap = () => {
     const showGreeting = Math.random() < 0.25;
@@ -242,20 +238,6 @@ export function ScrollMascot({ hidden = false }: ScrollMascotProps) {
   };
 
   if (hidden) return null;
-
-  // Compact wake button if user tucked the mascot away
-  if (dismissed) {
-    return (
-      <button
-        type="button"
-        onClick={() => setDismissed(false)}
-        aria-label="Summon comic buddy"
-        className="fixed bottom-4 right-4 z-40 rounded-full border-2 border-bt-orange bg-midnight-950/92 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-paper-50 shadow-lg transition-transform hover:scale-105"
-      >
-        ✨ Facts
-      </button>
-    );
-  }
 
   return (
     <div
@@ -273,26 +255,15 @@ export function ScrollMascot({ hidden = false }: ScrollMascotProps) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 6 }}
               transition={{ duration: 0.22 }}
-              className={`pointer-events-auto absolute bottom-[calc(100%+10px)] w-[205px] rounded-2xl border-2 border-midnight-900 bg-paper-50 px-3.5 py-2.5 text-[11px] font-medium leading-snug text-midnight-950 shadow-[4px_4px_0_#FF6B2C] sm:w-[235px] sm:text-xs ${
+              className={`pointer-events-auto absolute bottom-[calc(100%+10px)] w-[205px] rounded-2xl border-2 border-pink-400 bg-white px-3.5 py-2.5 text-[11px] font-medium leading-snug text-midnight-950 shadow-[4px_4px_0_#F472B6] sm:w-[235px] sm:text-xs ${
                 bubbleSide === 'left' ? 'right-0' : 'left-0'
               }`}
             >
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setBubble(null);
-                }}
-                aria-label="Close speech bubble"
-                className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full border border-midnight-900 bg-bt-orange text-midnight-950"
-              >
-                <X className="h-3 w-3" />
-              </button>
               {bubble}
               {/* Speech tail */}
               <span
                 aria-hidden="true"
-                className={`absolute -bottom-[7px] h-3 w-3 rotate-45 border-b-2 border-r-2 border-midnight-900 bg-paper-50 ${
+                className={`absolute -bottom-[7px] h-3 w-3 rotate-45 border-b-2 border-r-2 border-pink-400 bg-white ${
                   bubbleSide === 'left' ? 'right-5' : 'left-5'
                 }`}
               />
@@ -300,317 +271,329 @@ export function ScrollMascot({ hidden = false }: ScrollMascotProps) {
           )}
         </AnimatePresence>
 
-        {/* Hide/Dismiss micro dot on hover */}
-        <button
-          type="button"
-          onClick={() => setDismissed(true)}
-          aria-label="Hide floating character"
-          className="absolute -right-1 -top-1 z-20 flex h-5 w-5 items-center justify-center rounded-full border border-white/25 bg-midnight-950/90 text-[10px] text-paper-200 opacity-70 transition hover:opacity-100"
-        >
-          ×
-        </button>
-
-        {/* Original Hand-Drawn Anime Chibi Comic Mascot SVG (proper body structure!) */}
+        {/* Original Hand-Drawn Anime Chibi Magical Fairy (Pink & White) */}
         <button
           type="button"
           onClick={handleTap}
-          aria-label="Tap chibi anime mascot for a random comic fact"
+          aria-label="Tap pink and white anime fairy for a random comic fact"
           className="mascot-bob block cursor-pointer focus:outline-none active:scale-90"
         >
-          <div ref={spriteRef} className="h-[74px] w-[68px] transition-transform duration-150 sm:h-[98px] sm:w-[88px]">
-            <svg viewBox="0 0 120 134" fill="none" className="h-full w-full">
+          <div ref={spriteRef} className="h-[78px] w-[72px] transition-transform duration-150 sm:h-[104px] sm:w-[96px]">
+            <svg viewBox="0 0 128 140" fill="none" className="h-full w-full">
               <defs>
-                {/* Hair cel gradient */}
-                <linearGradient id="chibiHair" x1="25" y1="10" x2="95" y2="75" gradientUnits="userSpaceOnUse">
-                  <stop stopColor="#3B426F" />
-                  <stop offset="0.58" stopColor="#262C4D" />
-                  <stop offset="1" stopColor="#191D36" />
+                {/* Sakura pink to pearl-white hair gradient */}
+                <linearGradient id="fairyHair" x1="28" y1="12" x2="100" y2="82" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stopColor="#FFD6E8" />
+                  <stop offset="0.48" stopColor="#F9A8D4" />
+                  <stop offset="1" stopColor="#F472B6" />
                 </linearGradient>
-                {/* Glossy amber anime eye iris */}
-                <linearGradient id="chibiEye" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="#5C2D12" />
-                  <stop offset="0.48" stopColor="#D97706" />
-                  <stop offset="1" stopColor="#FACC15" />
+                {/* Glossy translucent fairy wing gradient */}
+                <linearGradient id="fairyWing" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.96" />
+                  <stop offset="0.55" stopColor="#FCE7F3" stopOpacity="0.92" />
+                  <stop offset="1" stopColor="#F9A8D4" stopOpacity="0.88" />
                 </linearGradient>
-                {/* Cape gradient */}
-                <linearGradient id="chibiCape" x1="25" y1="74" x2="92" y2="112" gradientUnits="userSpaceOnUse">
-                  <stop stopColor="#28365C" />
-                  <stop offset="1" stopColor="#141C33" />
+                {/* Glossy rose-magenta anime eye gradient */}
+                <linearGradient id="fairyEye" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stopColor="#701A5C" />
+                  <stop offset="0.48" stopColor="#DB2777" />
+                  <stop offset="1" stopColor="#F9A8D4" />
+                </linearGradient>
+                {/* Pearl-white & blossom-pink petal dress */}
+                <linearGradient id="fairyDress" x1="40" y1="78" x2="90" y2="118" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stopColor="#FFFFFF" />
+                  <stop offset="0.65" stopColor="#FCE7F3" />
+                  <stop offset="1" stopColor="#FBCFE8" />
                 </linearGradient>
               </defs>
 
-              {/* Soft shadow beneath hovering boots */}
-              <ellipse cx="60" cy="126" rx="18" ry="4" fill="#070B16" fillOpacity="0.28" />
+              {/* Soft hovering shadow */}
+              <ellipse cx="64" cy="132" rx="18" ry="4" fill="#831843" fillOpacity="0.18" />
 
-              {/* === BACK LAYER: Paper Wings + Flowing Scarf Tail + Back Hair === */}
-              {/* Small folded-paper fairy wings tucked behind shoulders */}
+              {/* === BACK LAYER: Translucent Gossamer Double Fairy Wings === */}
               <g className="mascot-wing-l">
+                {/* Upper large butterfly wing */}
                 <path
-                  d="M42 82 L15 62 C12 69 16 80 28 86 L40 89 Z"
-                  fill="#FCF9F3"
-                  stroke="#141826"
-                  strokeWidth="2.4"
+                  d="M52 84 C32 56 6 52 8 74 C10 88 30 94 50 90 Z"
+                  fill="url(#fairyWing)"
+                  stroke="#EC4899"
+                  strokeWidth="2"
                   strokeLinejoin="round"
                 />
-                <path d="M21 71 L38 83" stroke="#D8C9AE" strokeWidth="1.6" strokeLinecap="round" />
+                {/* Lower teardrop wing */}
+                <path
+                  d="M50 88 C28 92 16 106 24 114 C34 119 46 108 52 94 Z"
+                  fill="url(#fairyWing)"
+                  stroke="#EC4899"
+                  strokeWidth="1.9"
+                  strokeLinejoin="round"
+                />
+                {/* Delicate white wing vein highlights */}
+                <path d="M16 70 Q32 76 47 84" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" />
+                <circle cx="22" cy="70" r="2.2" fill="#FFFFFF" fillOpacity="0.9" />
+                <circle cx="30" cy="103" r="1.8" fill="#FFFFFF" fillOpacity="0.85" />
               </g>
+
               <g className="mascot-wing-r">
                 <path
-                  d="M78 82 L105 62 C108 69 104 80 92 86 L80 89 Z"
-                  fill="#FCF9F3"
-                  stroke="#141826"
-                  strokeWidth="2.4"
+                  d="M76 84 C96 56 122 52 120 74 C118 88 98 94 78 90 Z"
+                  fill="url(#fairyWing)"
+                  stroke="#EC4899"
+                  strokeWidth="2"
                   strokeLinejoin="round"
                 />
-                <path d="M99 71 L82 83" stroke="#D8C9AE" strokeWidth="1.6" strokeLinecap="round" />
+                <path
+                  d="M78 88 C100 92 112 106 104 114 C94 119 82 108 76 94 Z"
+                  fill="url(#fairyWing)"
+                  stroke="#EC4899"
+                  strokeWidth="1.9"
+                  strokeLinejoin="round"
+                />
+                <path d="M112 70 Q96 76 81 84" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" />
+                <circle cx="106" cy="70" r="2.2" fill="#FFFFFF" fillOpacity="0.9" />
+                <circle cx="98" cy="103" r="1.8" fill="#FFFFFF" fillOpacity="0.85" />
               </g>
 
-              {/* Flowing orange scarf tail waving gently behind back */}
+              {/* Floating pink silk fairy ribbon swaying gently behind waist */}
               <path
-                d="M40 77 C28 79 18 85 11 94 C18 96 27 93 34 89 C40 86 44 84 46 82 Z"
-                fill="#FF6B2C"
-                stroke="#141826"
-                strokeWidth="2.5"
+                d="M46 89 C32 94 20 100 12 111 C20 112 31 106 41 99 C46 95 49 93 52 91 Z"
+                fill="#F472B6"
+                stroke="#831843"
+                strokeWidth="2"
                 strokeLinejoin="round"
                 className="mascot-scarf"
               />
-              <path d="M24 88 C30 85 37 83 41 81" stroke="#FF9A3D" strokeWidth="1.8" strokeLinecap="round" />
+              <path d="M26 104 C34 99 42 95 48 92" stroke="#FFFFFF" strokeWidth="1.4" strokeLinecap="round" strokeOpacity="0.8" />
 
-              {/* Back tousled anime hair silhouette behind neck/ears */}
+              {/* Back flowing sakura-pink hair locks framing shoulders */}
               <path
-                d="M28 50 C25 60 27 72 34 76 L37 71 C36 74 37 77 41 78 L80 78 C84 76 86 73 85 70 L88 74 C94 69 96 58 92 48 Z"
-                fill="#191D36"
-                stroke="#141826"
-                strokeWidth="2.6"
+                d="M32 48 C25 60 22 76 28 89 C34 86 38 80 39 74 C40 79 42 84 46 86 L82 86 C86 84 88 79 89 74 C90 80 94 86 100 89 C106 76 103 60 96 48 Z"
+                fill="#EC4899"
+                stroke="#581C42"
+                strokeWidth="2.4"
                 strokeLinejoin="round"
               />
+              {/* Soft white hair-tip highlight accents */}
+              <path d="M28 79 C28 83 29 86 31 87" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" strokeOpacity="0.7" />
+              <path d="M100 79 C100 83 99 86 97 87" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" strokeOpacity="0.7" />
 
-              {/* === PROPER CHIBI BODY: Legs, Boots, Torso, Cloak, Arms & Hands === */}
-              {/* Little dangling boots / legs */}
+              {/* === PROPER CHIBI FAIRY BODY: Legs, Ballet Slippers, Petal Dress, Arms === */}
+              {/* Dainty floating legs in white tights & pink ribbon ballet slippers */}
               <g>
-                {/* Left leg & boot */}
-                <path d="M51 106 L49 116 L57 116 L58 106 Z" fill="#1E2230" stroke="#141826" strokeWidth="2.4" />
+                {/* Left leg & slipper */}
+                <path d="M55 110 L53 121 L60 121 L61 110 Z" fill="#FFFFFF" stroke="#581C42" strokeWidth="2.1" />
                 <path
-                  d="M46 115 C45 118 46 122 50 122 L57 122 C59 122 59 119 58 115 Z"
-                  fill="#4A2E1E"
-                  stroke="#141826"
-                  strokeWidth="2.4"
+                  d="M50 121 C49 124 51 127 55 127 L60 126 C62 125 62 122 60 120 Z"
+                  fill="#F472B6"
+                  stroke="#581C42"
+                  strokeWidth="2.1"
                   strokeLinejoin="round"
                 />
-                <path d="M48 118 H56" stroke="#FF6B2C" strokeWidth="1.8" strokeLinecap="round" />
+                <path d="M53 118 L60 119" stroke="#F472B6" strokeWidth="1.6" strokeLinecap="round" />
 
-                {/* Right leg & boot (slightly tucked up for playful floating pose) */}
-                <path d="M64 106 L66 115 L74 113 L71 105 Z" fill="#1E2230" stroke="#141826" strokeWidth="2.4" />
+                {/* Right leg & slipper (playfully bent back) */}
+                <path d="M68 109 L71 119 L78 117 L74 108 Z" fill="#FFFFFF" stroke="#581C42" strokeWidth="2.1" />
                 <path
-                  d="M65 114 C65 118 67 121 71 120 L77 118 C79 117 78 113 75 111 Z"
-                  fill="#4A2E1E"
-                  stroke="#141826"
-                  strokeWidth="2.4"
+                  d="M70 118 C71 122 73 124 77 123 L81 121 C83 119 81 116 78 115 Z"
+                  fill="#F472B6"
+                  stroke="#581C42"
+                  strokeWidth="2.1"
                   strokeLinejoin="round"
                 />
-                <path d="M67 116 L75 114" stroke="#FF6B2C" strokeWidth="1.8" strokeLinecap="round" />
+                <path d="M70 115 L76 113" stroke="#F472B6" strokeWidth="1.6" strokeLinecap="round" />
               </g>
 
-              {/* Inner dark shirt / tunic torso */}
+              {/* Soft pink under-petticoat ruffle peeking beneath white petals */}
               <path
-                d="M44 79 L76 79 L79 107 L41 107 Z"
-                fill="#1D2436"
-                stroke="#141826"
-                strokeWidth="2.6"
+                d="M39 109 C46 117 56 115 64 117 C72 115 82 117 89 109 L82 99 L46 99 Z"
+                fill="#F9A8D4"
+                stroke="#581C42"
+                strokeWidth="2.2"
                 strokeLinejoin="round"
               />
-              {/* Orange tunic hem trim */}
-              <path d="M42 103 H78" stroke="#FF6B2C" strokeWidth="2.4" strokeLinecap="round" />
-              {/* Small belt & gold buckle */}
-              <path d="M43 96 H77" stroke="#4A2E1E" strokeWidth="4" />
-              <rect x="56" y="93" width="8" height="6" rx="1.2" fill="#FACC15" stroke="#141826" strokeWidth="1.8" />
 
-              {/* Left waving arm (sleeve + little anime hand!) */}
+              {/* Pearl-white scalloped fairy petal dress */}
+              <path
+                d="M49 80 L79 80 L84 95 C89 101 90 107 84 111 C77 109 72 111 64 114 C56 111 51 109 44 111 C38 107 39 101 44 95 Z"
+                fill="url(#fairyDress)"
+                stroke="#581C42"
+                strokeWidth="2.4"
+                strokeLinejoin="round"
+              />
+              {/* Soft pink waist ribbon & tiny white star brooch */}
+              <path d="M47 93 C56 97 72 97 81 93" stroke="#EC4899" strokeWidth="4.2" strokeLinecap="round" />
+              <path
+                d="M64 89 L66.2 93 L70.5 93.4 L67.2 96.2 L68.1 100.3 L64 98.1 L59.9 100.3 L60.8 96.2 L57.5 93.4 L61.8 93 Z"
+                fill="#FFFFFF"
+                stroke="#BE185D"
+                strokeWidth="1.5"
+                strokeLinejoin="round"
+              />
+              {/* Delicate pink neckline collar */}
+              <path d="M51 80 C58 86 70 86 77 80" fill="#F9A8D4" stroke="#581C42" strokeWidth="2" strokeLinejoin="round" />
+
+              {/* Left waving arm (puff sleeve + tiny hand!) */}
               <g className="mascot-arm">
+                <ellipse cx="45" cy="83" rx="6" ry="5.5" fill="#FFFFFF" stroke="#581C42" strokeWidth="2.1" />
                 <path
-                  d="M43 82 C35 84 28 81 24 73 C26 70 30 69 32 71 C36 74 40 77 44 77 Z"
-                  fill="#28365C"
-                  stroke="#141826"
-                  strokeWidth="2.4"
+                  d="M42 84 C34 84 29 79 27 72 C30 70 33 71 35 73 C38 76 41 78 44 79 Z"
+                  fill="#FDE2CF"
+                  stroke="#581C42"
+                  strokeWidth="2.1"
                   strokeLinejoin="round"
                 />
-                <circle cx="25" cy="69" r="5" fill="#F7D1B0" stroke="#141826" strokeWidth="2.2" />
-                {/* Cute tiny thumb */}
-                <ellipse cx="29" cy="68" rx="2" ry="1.6" fill="#F7D1B0" stroke="#141826" strokeWidth="1.6" />
+                <circle cx="28" cy="70" r="4.6" fill="#FDE2CF" stroke="#581C42" strokeWidth="2.1" />
               </g>
 
-              {/* Layered anime artist cloak / capelet with vibrant orange trim */}
-              <path
-                d="M42 78 C36 85 33 93 34 102 C44 106 54 102 60 100 C66 102 76 106 86 102 C87 93 84 85 78 78 Z"
-                fill="url(#chibiCape)"
-                stroke="#141826"
-                strokeWidth="2.6"
-                strokeLinejoin="round"
-              />
-              {/* Orange inner-edge cloak highlight trim */}
-              <path
-                d="M35 98 C44 101 54 98 60 96 C66 98 76 101 85 98"
-                stroke="#FF6B2C"
-                strokeWidth="2.6"
-                strokeLinecap="round"
-              />
-              {/* Neck center split + brass clasp */}
-              <path d="M55 79 L60 92 L65 79" fill="#1D2436" stroke="#141826" strokeWidth="2" />
-              <circle cx="60" cy="83" r="3" fill="#FACC15" stroke="#141826" strokeWidth="1.6" />
-
-              {/* Right arm holding tiny glowing golden G-pen nib */}
+              {/* Right arm holding cute star-tipped pink & white fairy wand */}
               <g>
+                <ellipse cx="83" cy="83" rx="6" ry="5.5" fill="#FFFFFF" stroke="#581C42" strokeWidth="2.1" />
                 <path
-                  d="M77 82 C86 85 92 89 94 96 C90 99 86 99 83 96 C80 93 78 89 75 87 Z"
-                  fill="#28365C"
-                  stroke="#141826"
-                  strokeWidth="2.4"
+                  d="M84 85 C92 86 98 90 99 97 C96 100 92 99 89 96 C86 93 83 90 81 88 Z"
+                  fill="#FDE2CF"
+                  stroke="#581C42"
+                  strokeWidth="2.1"
                   strokeLinejoin="round"
                 />
-                <circle cx="91" cy="95" r="4.6" fill="#F7D1B0" stroke="#141826" strokeWidth="2.2" />
-                {/* Cute diagonal manga G-pen held in hand */}
-                <g transform="translate(95, 92) rotate(32)">
-                  <rect x="-2" y="-16" width="4" height="22" rx="1.5" fill="#1B2547" stroke="#141826" strokeWidth="1.8" />
-                  <path d="M-2.8 -15 L0 -25 L2.8 -15 Z" fill="#FACC15" stroke="#141826" strokeWidth="1.8" strokeLinejoin="round" />
+                <circle cx="96" cy="96" r="4.4" fill="#FDE2CF" stroke="#581C42" strokeWidth="2.1" />
+                {/* Pearl-white fairy wand with sparkling pink-white star tip */}
+                <g transform="translate(100, 92) rotate(26)">
+                  <rect x="-1.8" y="-18" width="3.6" height="24" rx="1.8" fill="#FFFFFF" stroke="#BE185D" strokeWidth="1.6" />
+                  <path
+                    d="M0 -30 L3 -22 L11 -22 L4.5 -17 L7 -9 L0 -14 L-7 -9 L-4.5 -17 L-11 -22 L-3 -22 Z"
+                    fill="#F9A8D4"
+                    stroke="#FFFFFF"
+                    strokeWidth="1.5"
+                    strokeLinejoin="round"
+                  />
+                  <circle cx="0" cy="-19" r="2.6" fill="#FFFFFF" />
                 </g>
               </g>
 
-              {/* Cozy wrapped orange scarf collar around neck */}
-              <path
-                d="M41 72 C48 77 72 77 79 72 C82 76 81 82 74 84 C65 86 55 86 46 84 C39 82 38 76 41 72 Z"
-                fill="#FF6B2C"
-                stroke="#141826"
-                strokeWidth="2.5"
-                strokeLinejoin="round"
-              />
-              <path d="M45 78 C55 81 65 81 75 78" stroke="#D94E18" strokeWidth="1.8" strokeLinecap="round" />
-
               {/* === NECK & PROPER ANIME CHIBI HEAD === */}
-              <rect x="54" y="68" width="12" height="9" rx="3" fill="#E2AD86" stroke="#141826" strokeWidth="2.2" />
+              <rect x="58" y="71" width="12" height="10" rx="3" fill="#F2C8AE" stroke="#581C42" strokeWidth="2.1" />
 
-              {/* Anime side ears */}
-              <path
-                d="M32 50 C26 48 25 57 31 61 C33 62 34 61 35 59 Z"
-                fill="#F7D1B0"
-                stroke="#141826"
-                strokeWidth="2.4"
-              />
-              <path
-                d="M88 50 C94 48 95 57 89 61 C87 62 86 61 85 59 Z"
-                fill="#F7D1B0"
-                stroke="#141826"
-                strokeWidth="2.4"
-              />
+              {/* Soft anime side ears */}
+              <path d="M36 51 C30 49 29 58 35 62 C37 63 38 61 39 60 Z" fill="#FDE2CF" stroke="#581C42" strokeWidth="2.2" />
+              <path d="M92 51 C98 49 99 58 93 62 C91 63 90 61 89 60 Z" fill="#FDE2CF" stroke="#581C42" strokeWidth="2.2" />
 
-              {/* Soft rounded chibi jawline & face */}
+              {/* Soft rounded chibi face */}
               <path
-                d="M32 45 C32 27 44 21 60 21 C76 21 88 27 88 45 C88 61 75 72 60 73 C45 72 32 61 32 45 Z"
-                fill="#F7D1B0"
-                stroke="#141826"
-                strokeWidth="2.8"
+                d="M36 46 C36 28 48 22 64 22 C80 22 92 28 92 46 C92 62 79 73 64 74 C49 73 36 62 36 46 Z"
+                fill="#FDE2CF"
+                stroke="#581C42"
+                strokeWidth="2.6"
                 strokeLinejoin="round"
               />
-              {/* Soft peach shadow right beneath hair bangs */}
-              <path d="M35 38 C46 43 74 43 85 38 L85 30 L35 30 Z" fill="#E8B994" fillOpacity="0.65" />
+              {/* Soft blush shadow under bangs */}
+              <path d="M39 39 C50 44 78 44 89 39 L89 31 L39 31 Z" fill="#F5C4B0" fillOpacity="0.58" />
 
-              {/* Soft rosy anime blush marks */}
-              <ellipse cx="41" cy="59" rx="5.5" ry="2.8" fill="#FB7185" fillOpacity="0.48" />
-              <ellipse cx="79" cy="59" rx="5.5" ry="2.8" fill="#FB7185" fillOpacity="0.48" />
-              <path d="M39 58 L40 60 M42.5 58 L43.5 60" stroke="#E11D48" strokeOpacity="0.55" strokeWidth="1.2" strokeLinecap="round" />
-              <path d="M77 58 L78 60 M80.5 58 L81.5 60" stroke="#E11D48" strokeOpacity="0.55" strokeWidth="1.2" strokeLinecap="round" />
+              {/* Sweet rosy anime cheek blushes */}
+              <ellipse cx="45" cy="60" rx="5.8" ry="2.8" fill="#F472B6" fillOpacity="0.45" />
+              <ellipse cx="83" cy="60" rx="5.8" ry="2.8" fill="#F472B6" fillOpacity="0.45" />
+              <path d="M43 59 L44 61 M46.5 59 L47.5 61" stroke="#DB2777" strokeOpacity="0.5" strokeWidth="1.2" strokeLinecap="round" />
+              <path d="M81 59 L82 61 M84.5 59 L85.5 61" stroke="#DB2777" strokeOpacity="0.5" strokeWidth="1.2" strokeLinecap="round" />
 
-              {/* === EXPRESSIVE GLOSSY ANIME EYES === */}
+              {/* === BIG GLOSSY ROSE-PINK ANIME EYES === */}
               {mood === 'happy' && (
                 <>
-                  <path d="M39 53 C42 46 50 46 53 53" stroke="#141826" strokeWidth="3.4" strokeLinecap="round" />
-                  <path d="M67 53 C70 46 78 46 81 53" stroke="#141826" strokeWidth="3.4" strokeLinecap="round" />
+                  <path d="M43 54 C46 47 54 47 57 54" stroke="#581C42" strokeWidth="3.2" strokeLinecap="round" />
+                  <path d="M71 54 C74 47 82 47 85 54" stroke="#581C42" strokeWidth="3.2" strokeLinecap="round" />
                 </>
               )}
               {mood === 'blink' && (
                 <>
-                  <path d="M39 52 C43 54 49 54 53 52" stroke="#141826" strokeWidth="3" strokeLinecap="round" />
-                  <path d="M67 52 C71 54 77 54 81 52" stroke="#141826" strokeWidth="3" strokeLinecap="round" />
+                  <path d="M43 53 C47 55 53 55 57 53" stroke="#581C42" strokeWidth="2.8" strokeLinecap="round" />
+                  <path d="M71 53 C75 55 81 55 85 53" stroke="#581C42" strokeWidth="2.8" strokeLinecap="round" />
                 </>
               )}
               {mood === 'surprised' && (
                 <>
-                  <ellipse cx="46" cy="51" rx="6.5" ry="7.2" fill="#FFFFFF" stroke="#141826" strokeWidth="2.5" />
-                  <circle cx="46" cy="51" r="3" fill="#141826" />
-                  <circle cx="47.4" cy="49.2" r="1.3" fill="#FFFFFF" />
-                  <ellipse cx="74" cy="51" rx="6.5" ry="7.2" fill="#FFFFFF" stroke="#141826" strokeWidth="2.5" />
-                  <circle cx="74" cy="51" r="3" fill="#141826" />
-                  <circle cx="75.4" cy="49.2" r="1.3" fill="#FFFFFF" />
+                  <ellipse cx="50" cy="52" rx="6.6" ry="7.4" fill="#FFFFFF" stroke="#581C42" strokeWidth="2.4" />
+                  <circle cx="50" cy="52" r="3" fill="#831843" />
+                  <circle cx="51.4" cy="50.2" r="1.4" fill="#FFFFFF" />
+                  <ellipse cx="78" cy="52" rx="6.6" ry="7.4" fill="#FFFFFF" stroke="#581C42" strokeWidth="2.4" />
+                  <circle cx="78" cy="52" r="3" fill="#831843" />
+                  <circle cx="79.4" cy="50.2" r="1.4" fill="#FFFFFF" />
                 </>
               )}
               {mood === 'normal' && (
                 <>
-                  {/* Left Glossy Amber Anime Eye */}
-                  <g transform="translate(46, 51)">
-                    <ellipse cx="0" cy="0" rx="6.8" ry="7.4" fill="#FFFFFF" stroke="#141826" strokeWidth="2" />
-                    <ellipse cx="0" cy="0.6" rx="5.2" ry="6.2" fill="url(#chibiEye)" />
-                    <ellipse cx="0" cy="-0.4" rx="2.6" ry="3.2" fill="#1D120C" />
-                    {/* Dual crisp anime catchlights */}
-                    <circle cx="-2" cy="-2.8" r="2" fill="#FFFFFF" />
-                    <circle cx="2.2" cy="2.6" r="1.1" fill="#FFFFFF" fillOpacity="0.9" />
-                    {/* Thick expressive upper eyelash */}
-                    <path d="M-7.2 -2.6 C-3 -8.2 4 -8.2 7.2 -2.2" stroke="#141826" strokeWidth="3.2" strokeLinecap="round" />
+                  <g transform="translate(50, 52)">
+                    <ellipse cx="0" cy="0" rx="6.9" ry="7.6" fill="#FFFFFF" stroke="#581C42" strokeWidth="2" />
+                    <ellipse cx="0" cy="0.6" rx="5.3" ry="6.3" fill="url(#fairyEye)" />
+                    <ellipse cx="0" cy="-0.4" rx="2.5" ry="3.1" fill="#4A0E2E" />
+                    <circle cx="-2.1" cy="-2.8" r="2.1" fill="#FFFFFF" />
+                    <circle cx="2.2" cy="2.6" r="1.15" fill="#FFFFFF" fillOpacity="0.95" />
+                    <path d="M-7.4 -2.4 C-3 -8.4 4 -8.4 7.4 -2.2" stroke="#581C42" strokeWidth="3.1" strokeLinecap="round" />
+                    {/* Tiny delicate lower-corner wing lash */}
+                    <path d="M-7.8 -1 L-9.5 -2.6" stroke="#581C42" strokeWidth="1.6" strokeLinecap="round" />
                   </g>
-                  {/* Right Glossy Amber Anime Eye */}
-                  <g transform="translate(74, 51)">
-                    <ellipse cx="0" cy="0" rx="6.8" ry="7.4" fill="#FFFFFF" stroke="#141826" strokeWidth="2" />
-                    <ellipse cx="0" cy="0.6" rx="5.2" ry="6.2" fill="url(#chibiEye)" />
-                    <ellipse cx="0" cy="-0.4" rx="2.6" ry="3.2" fill="#1D120C" />
-                    <circle cx="-2" cy="-2.8" r="2" fill="#FFFFFF" />
-                    <circle cx="2.2" cy="2.6" r="1.1" fill="#FFFFFF" fillOpacity="0.9" />
-                    <path d="M-7.2 -2.2 C-4 -8.2 3 -8.2 7.2 -2.6" stroke="#141826" strokeWidth="3.2" strokeLinecap="round" />
+                  <g transform="translate(78, 52)">
+                    <ellipse cx="0" cy="0" rx="6.9" ry="7.6" fill="#FFFFFF" stroke="#581C42" strokeWidth="2" />
+                    <ellipse cx="0" cy="0.6" rx="5.3" ry="6.3" fill="url(#fairyEye)" />
+                    <ellipse cx="0" cy="-0.4" rx="2.5" ry="3.1" fill="#4A0E2E" />
+                    <circle cx="-2.1" cy="-2.8" r="2.1" fill="#FFFFFF" />
+                    <circle cx="2.2" cy="2.6" r="1.15" fill="#FFFFFF" fillOpacity="0.95" />
+                    <path d="M-7.4 -2.2 C-4 -8.4 3 -8.4 7.4 -2.4" stroke="#581C42" strokeWidth="3.1" strokeLinecap="round" />
+                    <path d="M7.8 -1 L9.5 -2.6" stroke="#581C42" strokeWidth="1.6" strokeLinecap="round" />
                   </g>
                 </>
               )}
 
-              {/* Subtle anime eyebrows */}
-              <path d="M40 41 C43 39 48 39 51 40.5" stroke="#1D223D" strokeWidth="2" strokeLinecap="round" />
-              <path d="M69 40.5 C72 39 77 39 80 41" stroke="#1D223D" strokeWidth="2" strokeLinecap="round" />
+              {/* Delicate pink-brown eyebrows */}
+              <path d="M44 42 C47 40 52 40 55 41.5" stroke="#9D174D" strokeWidth="1.8" strokeLinecap="round" />
+              <path d="M73 41.5 C76 40 81 40 84 42" stroke="#9D174D" strokeWidth="1.8" strokeLinecap="round" />
 
-              {/* Tiny anime nose dot & cute expression mouth */}
-              <path d="M59.6 56 L60.6 57.4" stroke="#B77D59" strokeWidth="1.5" strokeLinecap="round" />
+              {/* Tiny nose & sweet smile */}
+              <path d="M63.6 57 L64.5 58.3" stroke="#C58B72" strokeWidth="1.4" strokeLinecap="round" />
               {mood === 'surprised' ? (
-                <ellipse cx="60" cy="63.5" rx="2.6" ry="3.2" fill="#E11D48" stroke="#141826" strokeWidth="1.6" />
+                <ellipse cx="64" cy="64.5" rx="2.6" ry="3.2" fill="#F472B6" stroke="#581C42" strokeWidth="1.6" />
               ) : mood === 'happy' ? (
-                <path d="M54.5 61.5 C57 67 63 67 65.5 61.5 Z" fill="#FB7185" stroke="#141826" strokeWidth="1.8" strokeLinejoin="round" />
+                <path d="M58.5 62.5 C61 68 67 68 69.5 62.5 Z" fill="#F472B6" stroke="#581C42" strokeWidth="1.8" strokeLinejoin="round" />
               ) : (
-                <path d="M55.5 62.2 C58 65 62 65 64.5 62.2" stroke="#141826" strokeWidth="2" strokeLinecap="round" />
+                <path d="M59.5 63.2 C62 66 66 66 68.5 63.2" stroke="#581C42" strokeWidth="1.9" strokeLinecap="round" />
               )}
 
-              {/* === LAYERED TOUSLED ANIME HAIR + BOUNCING AHOGE === */}
-              <g>
-                {/* Main sweeping hair dome & side spikes */}
-                <path
-                  d="M27 49 C22 40 24 27 34 20 C42 13 55 11 67 13 C80 14 91 21 95 34 C97 41 96 47 93 52
-                     L90 43 C89 48 87 52 84 55 L82 40 C78 44 74 47 69 49 L68 35 C63 41 59 45 55 48
-                     L56 34 C51 40 46 44 41 47 L42 36 C37 42 34 48 33 54 L29 45 Z"
-                  fill="url(#chibiHair)"
-                  stroke="#141826"
-                  strokeWidth="2.6"
-                  strokeLinejoin="round"
-                />
-                {/* Classic anime halo highlight band across hair */}
-                <path
-                  d="M36 27 C47 21 71 21 83 27"
-                  stroke="#7480C4"
-                  strokeOpacity="0.65"
-                  strokeWidth="3.6"
-                  strokeLinecap="round"
-                />
-                {/* Orange mini hairpin clip for BrainToon accent! */}
-                <rect x="74" y="29" width="11" height="3.6" rx="1.8" transform="rotate(14 74 29)" fill="#FF6B2C" stroke="#141826" strokeWidth="1.6" />
+              {/* === LAYERED SAKURA-PINK HAIR + WHITE RIBBON BOW & FLOWER === */}
+              <path
+                d="M31 50 C26 39 29 26 39 19 C47 13 59 11 71 13 C84 14 95 22 99 35 C101 42 100 48 97 53
+                   L94 43 C93 48 91 53 88 57 L86 41 C82 45 78 48 73 50 L72 36 C67 42 63 46 59 49
+                   L60 35 C55 41 50 45 45 48 L46 37 C41 43 38 49 37 55 L33 46 Z"
+                fill="url(#fairyHair)"
+                stroke="#581C42"
+                strokeWidth="2.4"
+                strokeLinejoin="round"
+              />
+              {/* Soft glossy pearl-white anime hair halo highlight */}
+              <path
+                d="M40 28 C51 22 75 22 87 28"
+                stroke="#FFFFFF"
+                strokeOpacity="0.88"
+                strokeWidth="4"
+                strokeLinecap="round"
+              />
+              {/* Cute white-and-pink ribbon bow perched on side hair */}
+              <g transform="translate(86, 26) rotate(22)">
+                <path d="M0 0 C-9 -7 -13 4 -2 3 Z" fill="#FFFFFF" stroke="#DB2777" strokeWidth="1.6" strokeLinejoin="round" />
+                <path d="M0 0 C9 -7 13 4 2 3 Z" fill="#FFFFFF" stroke="#DB2777" strokeWidth="1.6" strokeLinejoin="round" />
+                <circle cx="0" cy="1" r="2.6" fill="#F472B6" stroke="#FFFFFF" strokeWidth="1.2" />
+              </g>
+              {/* Tiny white blossom flower on left side */}
+              <g transform="translate(41, 29)">
+                <circle cx="0" cy="-3.5" r="2.8" fill="#FFFFFF" stroke="#EC4899" strokeWidth="1.2" />
+                <circle cx="3.2" cy="0" r="2.8" fill="#FFFFFF" stroke="#EC4899" strokeWidth="1.2" />
+                <circle cx="-3.2" cy="0" r="2.8" fill="#FFFFFF" stroke="#EC4899" strokeWidth="1.2" />
+                <circle cx="0" cy="3" r="2.8" fill="#FFFFFF" stroke="#EC4899" strokeWidth="1.2" />
+                <circle cx="0" cy="0" r="2" fill="#F472B6" />
               </g>
 
-              {/* Adorable bouncing ahoge hair tuft on crown */}
+              {/* Cute bouncing sakura-pink ahoge hair tuft */}
               <path
-                d="M57 13 C53 4 64 2 69 6 C65 7 62 9 62 13"
-                fill="#2F3660"
-                stroke="#141826"
-                strokeWidth="2.4"
+                d="M61 13 C57 4 68 2 73 6 C69 7 66 9 66 13"
+                fill="#F9A8D4"
+                stroke="#581C42"
+                strokeWidth="2.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 className="mascot-ahoge"
