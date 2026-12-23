@@ -205,7 +205,7 @@ export function ScrollMascot({ hidden = false }: ScrollMascotProps) {
           lastMilestoneRef.current = now;
           const fact = COMIC_FACTS[factIndexRef.current % COMIC_FACTS.length];
           factIndexRef.current += 1;
-          showBubble(fact, 5600, 'normal');
+          showBubble(fact, 5600);
         }
       }
     };
