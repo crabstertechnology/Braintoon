@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Radio, Orbit, Compass, Cpu, Play, Maximize2, ShieldCheck, Telescope, HelpCircle } from 'lucide-react';
+import { Radio, Orbit, Compass, Cpu, Maximize2, ShieldCheck, Telescope, HelpCircle } from 'lucide-react';
 import { ORBIT_ZERO_ASSETS } from '../data/portfolioData';
 import { AnimatedAnimeCharacter } from './AnimatedAnimeCharacter';
 import type { LightboxSlide } from './LightboxModal';
@@ -14,7 +14,6 @@ interface OrbitZeroSectionProps {
 }
 
 const DOSSIER_TABS = [
-  { id: 'overview', label: 'Overview & Mystery' },
   { id: 'episodes', label: '3 Episodes' },
   { id: 'loop', label: 'Gameplay Loop' },
   { id: 'science', label: 'Scientific Design' },
@@ -33,7 +32,7 @@ const GAMEPLAY_STEPS = [
 ];
 
 export function OrbitZeroSection({ onOpenLightbox }: OrbitZeroSectionProps) {
-  const [activeTab, setActiveTab] = useState<(typeof DOSSIER_TABS)[number]['id']>('overview');
+  const [activeTab, setActiveTab] = useState<(typeof DOSSIER_TABS)[number]['id']>('episodes');
   const sectionRef = useRef<HTMLElement>(null);
   const envRef = useRef<HTMLDivElement>(null);
 
@@ -141,13 +140,6 @@ export function OrbitZeroSection({ onOpenLightbox }: OrbitZeroSectionProps) {
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a
-                href="#orbit-zero-demo"
-                className="inline-flex items-center gap-2.5 rounded-xl border-2 border-bt-blue bg-bt-blue px-6 py-3 font-display text-xs font-extrabold uppercase tracking-[0.14em] text-midnight-950 shadow-[4px_4px_0_#FF6B2C] transition hover:-translate-x-0.5 hover:-translate-y-0.5"
-              >
-                <Play className="h-4 w-4 fill-current" />
-                Explore Key Visual
-              </a>
               {ORBIT_ZERO_ASSETS.cover && (
                 <button
                   type="button"
@@ -230,57 +222,6 @@ export function OrbitZeroSection({ onOpenLightbox }: OrbitZeroSectionProps) {
         {/* Tab Content */}
         <div className="mt-10 min-h-[260px]">
           <AnimatePresence mode="wait">
-            {activeTab === 'overview' && (
-              <motion.div
-                key="overview"
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.28 }}
-                className="grid gap-8 lg:grid-cols-2"
-              >
-                <div className="rounded-2xl border border-white/12 bg-midnight-900/80 p-7">
-                  <div className="mb-3 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-bt-orange">
-                    01 / Project Overview
-                  </div>
-                  <h3 className="font-display text-2xl font-bold text-paper-50 md:text-3xl">
-                    Learning becomes part of the mission.
-                  </h3>
-                  <p className="mt-4 leading-relaxed text-paper-200/85">
-                    ORBIT ZERO: THE LAST SIGNAL is an interactive educational science-fiction experience developed by BrainToon. Instead of separating education from entertainment through conventional quizzes, scientific reasoning is woven directly into dialogue, evidence examination, and mission survival.
-                  </p>
-                  <div className="mt-6 grid grid-cols-2 gap-4 border-t border-white/10 pt-5 font-mono text-xs">
-                    <div>
-                      <span className="block text-[10px] text-paper-200/50">CATEGORY</span>
-                      <span className="text-paper-50">Educational Visual Novel</span>
-                    </div>
-                    <div>
-                      <span className="block text-[10px] text-paper-200/50">ENGINE</span>
-                      <span className="text-bt-blue">Ren&apos;Py Prototype</span>
-                    </div>
-                  </div>
-                </div>
-                <div className="rounded-2xl border border-bt-blue/25 bg-midnight-900/80 p-7">
-                  <div className="mb-3 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-bt-blue">
-                    The Central Mystery
-                  </div>
-                  <h3 className="font-display text-2xl font-bold text-paper-50 md:text-3xl">
-                    What can the available evidence actually tell us?
-                  </h3>
-                  <p className="mt-4 leading-relaxed text-paper-200/85">
-                    An unexplained signal raises a critical question. Players evaluate seven defined evidence categories—signal patterns, orbital paths, surface maps, terrain profiles, atmospheric data, temperature data, and signal/location correlation—distinguishing evidence from assumption.
-                  </p>
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {['Signal Patterns', 'Orbital Paths', 'Surface Maps', 'Terrain', 'Atmosphere', 'Temperature', 'Location Correlation'].map((ev) => (
-                      <span key={ev} className="rounded-md border border-bt-blue/30 bg-bt-blue/10 px-2.5 py-1 font-mono text-[10px] text-bt-blue">
-                        {ev}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            )}
-
             {activeTab === 'episodes' && (
               <motion.div
                 key="episodes"
@@ -463,145 +404,6 @@ export function OrbitZeroSection({ onOpenLightbox }: OrbitZeroSectionProps) {
               </motion.div>
             )}
           </AnimatePresence>
-        </div>
-
-        {/* Gameplay Demonstration Video Deck */}
-        <div
-          id="orbit-zero-demo"
-          className="mt-16 grid gap-8 overflow-hidden rounded-3xl border border-white/15 bg-midnight-900/90 p-5 shadow-panel md:p-8 lg:grid-cols-12 lg:items-center"
-        >
-          <div className="lg:col-span-4">
-            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-bt-orange">
-              Gameplay Demonstration
-            </span>
-            <h3 className="mt-2 font-display text-2xl font-extrabold text-paper-50 md:text-3xl">
-              See ORBIT ZERO in action.
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-paper-200/80">
-              Actual Windows PC gameplay recording of BrainToon&apos;s interactive Ren&apos;Py visual-novel prototype.
-            </p>
-            <div className="mt-5 rounded-xl border border-bt-blue/25 bg-bt-blue/10 p-3.5 text-xs leading-relaxed text-paper-100/85">
-              <strong className="block font-mono text-[10px] uppercase tracking-[0.14em] text-bt-blue">
-                Recording Note
-              </strong>
-              This showcase recording is presented with muted sound. On-screen SFX cues and dialogue demonstrate the intended cinematic flow.
-            </div>
-            {ORBIT_ZERO_ASSETS.cover && (
-              <button
-                type="button"
-                onClick={() =>
-                  onOpenLightbox(
-                    [
-                      {
-                        src: ORBIT_ZERO_ASSETS.cover!,
-                        alt: 'ORBIT ZERO cover artwork',
-                        title: 'ORBIT ZERO: THE LAST SIGNAL — Key Art',
-                      },
-                    ],
-                    0,
-                    'Original Cover Artwork'
-                  )
-                }
-                className="mt-5 flex w-full items-center gap-3 rounded-xl border border-white/12 bg-white/[0.03] p-2.5 text-left transition hover:border-bt-orange"
-              >
-                <img
-                  src={ORBIT_ZERO_ASSETS.cover}
-                  alt="Orbit Zero cover thumbnail"
-                  loading="lazy"
-                  className="h-14 w-20 rounded-lg object-cover"
-                />
-                <div>
-                  <div className="font-display text-xs font-bold text-paper-50">Inspect Original Cover</div>
-                  <div className="font-mono text-[10px] text-bt-orange">Open fullscreen →</div>
-                </div>
-              </button>
-            )}
-          </div>
-
-          <div className="lg:col-span-8">
-            <div className="relative rounded-3xl border border-bt-blue/35 bg-gradient-to-br from-bt-blue/15 via-midnight-950 to-bt-orange/15 p-2 shadow-[0_0_50px_rgba(56,189,248,0.14)] sm:p-3">
-              <div className="mb-2 flex items-center justify-between px-2 font-mono text-[10px] uppercase tracking-[0.14em] text-paper-200/70">
-                <span className="inline-flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-bt-orange" />
-                  ORBIT ZERO · Key Visual Showcase
-                </span>
-                {ORBIT_ZERO_ASSETS.cover && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onOpenLightbox(
-                        [
-                          {
-                            src: ORBIT_ZERO_ASSETS.cover!,
-                            type: 'image',
-                            alt: 'ORBIT ZERO cover artwork',
-                            title: 'ORBIT ZERO: THE LAST SIGNAL — Official Key Art',
-                            meta: 'Ren’Py Interactive Prototype · Lightweight Web Edition',
-                          },
-                        ],
-                        0,
-                        'Official Key Art'
-                      )
-                    }
-                    className="inline-flex cursor-pointer items-center gap-1 text-bt-blue transition hover:text-bt-orange"
-                  >
-                    <Maximize2 className="h-3 w-3" />
-                    Fullscreen Art
-                  </button>
-                )}
-              </div>
-              <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl">
-                {ORBIT_ZERO_ASSETS.video ? (
-                  <video
-                    controls
-                    playsInline
-                    preload="metadata"
-                    poster={ORBIT_ZERO_ASSETS.cover || undefined}
-                    className="aspect-video w-full object-contain"
-                  >
-                    <source src={ORBIT_ZERO_ASSETS.video} type="video/mp4" />
-                    Your browser does not support video playback.
-                  </video>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onOpenLightbox(
-                        [
-                          {
-                            src: ORBIT_ZERO_ASSETS.cover!,
-                            type: 'image',
-                            alt: 'ORBIT ZERO official cover artwork',
-                            title: 'ORBIT ZERO: THE LAST SIGNAL — Official Cover Artwork',
-                            caption: 'Original gameplay recording omitted from the lightweight web build; available in the full master package.',
-                          },
-                        ],
-                        0,
-                        'Original Product Key Art'
-                      )
-                    }
-                    className="group relative block aspect-video w-full cursor-pointer overflow-hidden"
-                  >
-                    <img
-                      src={ORBIT_ZERO_ASSETS.cover || ORBIT_ZERO_ASSETS.environment}
-                      alt="ORBIT ZERO: THE LAST SIGNAL official cover artwork"
-                      loading="lazy"
-                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-midnight-950/80 via-transparent to-transparent" />
-                    <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2 text-left">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-paper-100/90">
-                        Ren&apos;Py Prototype Key Visual · Click to inspect fullscreen
-                      </span>
-                      <span className="rounded-lg bg-bt-orange px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-midnight-950">
-                        View Art
-                      </span>
-                    </div>
-                  </button>
-                )}
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>

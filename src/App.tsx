@@ -4,7 +4,6 @@ import { HeroSection } from './components/HeroSection';
 import { ArchiveSection } from './components/ArchiveSection';
 import { BookReader } from './components/BookReader';
 import { OrbitZeroSection } from './components/OrbitZeroSection';
-import { TechSection } from './components/TechSection';
 import { MotionGallerySection } from './components/MotionGallerySection';
 import { OutreachSection } from './components/OutreachSection';
 import { ProofSection } from './components/ProofSection';
@@ -44,7 +43,6 @@ export default function App() {
         <HeroSection />
         <ArchiveSection onOpenBook={setActiveBook} />
         <OrbitZeroSection onOpenLightbox={openLightbox} />
-        <TechSection onOpenLightbox={openLightbox} />
         <MotionGallerySection onOpenLightbox={openLightbox} />
         <OutreachSection onOpenLightbox={openLightbox} />
         <ProofSection onOpenLightbox={openLightbox} />

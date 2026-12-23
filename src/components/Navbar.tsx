@@ -6,7 +6,6 @@ import { BRAND_LOGO } from '../data/portfolioData';
 const NAV_ITEMS = [
   { href: '#work', label: 'Archive' },
   { href: '#orbit-zero', label: 'Orbit Zero' },
-  { href: '#technology', label: 'Tech' },
   { href: '#motion', label: 'Motion' },
   { href: '#outreach', label: 'Outreach' },
   { href: '#proof', label: 'Proof' },
