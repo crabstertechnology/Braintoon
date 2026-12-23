@@ -372,8 +372,53 @@
   animation: mascot-wing-r 0.9s ease-in-out infinite;
 }
 
+@keyframes mascot-arm-wave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-14deg);
+  }
+}
+
+@keyframes mascot-ahoge-bob {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes mascot-scarf-sway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-9deg);
+  }
+}
+
 .mascot-nib {
   animation: mascot-bob 2.4s ease-in-out infinite reverse;
+}
+
+.mascot-arm {
+  transform-box: fill-box;
+  transform-origin: right bottom;
+  animation: mascot-arm-wave 2.6s ease-in-out infinite;
+}
+
+.mascot-ahoge {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: mascot-ahoge-bob 2.2s ease-in-out infinite;
+}
+
+.mascot-scarf {
+  transform-box: fill-box;
+  transform-origin: right top;
+  animation: mascot-scarf-sway 1.9s ease-in-out infinite;
 }
 
 /* Respect reduced motion */
@@ -381,7 +426,10 @@
   .mascot-bob,
   .mascot-wing-l,
   .mascot-wing-r,
-  .mascot-nib {
+  .mascot-nib,
+  .mascot-arm,
+  .mascot-ahoge,
+  .mascot-scarf {
     animation: none !important;
   }
   html {

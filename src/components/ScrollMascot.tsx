@@ -130,7 +130,7 @@ export function ScrollMascot({ hidden = false }: ScrollMascotProps) {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const isMobile = vw < 768;
-      const spriteSize = isMobile ? 58 : 74;
+      const spriteSize = isMobile ? 68 : 88;
       const margin = isMobile ? 10 : 20;
 
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
@@ -310,107 +310,311 @@ export function ScrollMascot({ hidden = false }: ScrollMascotProps) {
           ×
         </button>
 
-        {/* Original Hand-Drawn Magical Comic Sprite SVG */}
+        {/* Original Hand-Drawn Anime Chibi Comic Mascot SVG (proper body structure!) */}
         <button
           type="button"
           onClick={handleTap}
-          aria-label="Tap comic sprite for a random comic fact"
+          aria-label="Tap chibi anime mascot for a random comic fact"
           className="mascot-bob block cursor-pointer focus:outline-none active:scale-90"
         >
-          <div ref={spriteRef} className="h-[58px] w-[58px] transition-transform duration-150 sm:h-[74px] sm:w-[74px]">
-            <svg viewBox="0 0 100 100" fill="none" className="h-full w-full">
-              {/* Trailing orange scarf */}
+          <div ref={spriteRef} className="h-[74px] w-[68px] transition-transform duration-150 sm:h-[98px] sm:w-[88px]">
+            <svg viewBox="0 0 120 134" fill="none" className="h-full w-full">
+              <defs>
+                {/* Hair cel gradient */}
+                <linearGradient id="chibiHair" x1="25" y1="10" x2="95" y2="75" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#3B426F" />
+                  <stop offset="0.58" stopColor="#262C4D" />
+                  <stop offset="1" stopColor="#191D36" />
+                </linearGradient>
+                {/* Glossy amber anime eye iris */}
+                <linearGradient id="chibiEye" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stopColor="#5C2D12" />
+                  <stop offset="0.48" stopColor="#D97706" />
+                  <stop offset="1" stopColor="#FACC15" />
+                </linearGradient>
+                {/* Cape gradient */}
+                <linearGradient id="chibiCape" x1="25" y1="74" x2="92" y2="112" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#28365C" />
+                  <stop offset="1" stopColor="#141C33" />
+                </linearGradient>
+              </defs>
+
+              {/* Soft shadow beneath hovering boots */}
+              <ellipse cx="60" cy="126" rx="18" ry="4" fill="#070B16" fillOpacity="0.28" />
+
+              {/* === BACK LAYER: Paper Wings + Flowing Scarf Tail + Back Hair === */}
+              {/* Small folded-paper fairy wings tucked behind shoulders */}
+              <g className="mascot-wing-l">
+                <path
+                  d="M42 82 L15 62 C12 69 16 80 28 86 L40 89 Z"
+                  fill="#FCF9F3"
+                  stroke="#141826"
+                  strokeWidth="2.4"
+                  strokeLinejoin="round"
+                />
+                <path d="M21 71 L38 83" stroke="#D8C9AE" strokeWidth="1.6" strokeLinecap="round" />
+              </g>
+              <g className="mascot-wing-r">
+                <path
+                  d="M78 82 L105 62 C108 69 104 80 92 86 L80 89 Z"
+                  fill="#FCF9F3"
+                  stroke="#141826"
+                  strokeWidth="2.4"
+                  strokeLinejoin="round"
+                />
+                <path d="M99 71 L82 83" stroke="#D8C9AE" strokeWidth="1.6" strokeLinecap="round" />
+              </g>
+
+              {/* Flowing orange scarf tail waving gently behind back */}
               <path
-                d="M28 60 Q14 58 8 68 Q18 70 30 66 Z"
+                d="M40 77 C28 79 18 85 11 94 C18 96 27 93 34 89 C40 86 44 84 46 82 Z"
                 fill="#FF6B2C"
-                stroke="#0B1020"
-                strokeWidth="2.4"
+                stroke="#141826"
+                strokeWidth="2.5"
                 strokeLinejoin="round"
-                className="mascot-wing-l"
+                className="mascot-scarf"
+              />
+              <path d="M24 88 C30 85 37 83 41 81" stroke="#FF9A3D" strokeWidth="1.8" strokeLinecap="round" />
+
+              {/* Back tousled anime hair silhouette behind neck/ears */}
+              <path
+                d="M28 50 C25 60 27 72 34 76 L37 71 C36 74 37 77 41 78 L80 78 C84 76 86 73 85 70 L88 74 C94 69 96 58 92 48 Z"
+                fill="#191D36"
+                stroke="#141826"
+                strokeWidth="2.6"
+                strokeLinejoin="round"
               />
 
-              {/* Folded paper left wing */}
+              {/* === PROPER CHIBI BODY: Legs, Boots, Torso, Cloak, Arms & Hands === */}
+              {/* Little dangling boots / legs */}
+              <g>
+                {/* Left leg & boot */}
+                <path d="M51 106 L49 116 L57 116 L58 106 Z" fill="#1E2230" stroke="#141826" strokeWidth="2.4" />
+                <path
+                  d="M46 115 C45 118 46 122 50 122 L57 122 C59 122 59 119 58 115 Z"
+                  fill="#4A2E1E"
+                  stroke="#141826"
+                  strokeWidth="2.4"
+                  strokeLinejoin="round"
+                />
+                <path d="M48 118 H56" stroke="#FF6B2C" strokeWidth="1.8" strokeLinecap="round" />
+
+                {/* Right leg & boot (slightly tucked up for playful floating pose) */}
+                <path d="M64 106 L66 115 L74 113 L71 105 Z" fill="#1E2230" stroke="#141826" strokeWidth="2.4" />
+                <path
+                  d="M65 114 C65 118 67 121 71 120 L77 118 C79 117 78 113 75 111 Z"
+                  fill="#4A2E1E"
+                  stroke="#141826"
+                  strokeWidth="2.4"
+                  strokeLinejoin="round"
+                />
+                <path d="M67 116 L75 114" stroke="#FF6B2C" strokeWidth="1.8" strokeLinecap="round" />
+              </g>
+
+              {/* Inner dark shirt / tunic torso */}
               <path
-                d="M32 52 L10 38 L16 58 Z"
-                fill="#FCF9F3"
-                stroke="#0B1020"
-                strokeWidth="2.4"
+                d="M44 79 L76 79 L79 107 L41 107 Z"
+                fill="#1D2436"
+                stroke="#141826"
+                strokeWidth="2.6"
                 strokeLinejoin="round"
-                className="mascot-wing-l"
               />
-              {/* Folded paper right wing */}
+              {/* Orange tunic hem trim */}
+              <path d="M42 103 H78" stroke="#FF6B2C" strokeWidth="2.4" strokeLinecap="round" />
+              {/* Small belt & gold buckle */}
+              <path d="M43 96 H77" stroke="#4A2E1E" strokeWidth="4" />
+              <rect x="56" y="93" width="8" height="6" rx="1.2" fill="#FACC15" stroke="#141826" strokeWidth="1.8" />
+
+              {/* Left waving arm (sleeve + little anime hand!) */}
+              <g className="mascot-arm">
+                <path
+                  d="M43 82 C35 84 28 81 24 73 C26 70 30 69 32 71 C36 74 40 77 44 77 Z"
+                  fill="#28365C"
+                  stroke="#141826"
+                  strokeWidth="2.4"
+                  strokeLinejoin="round"
+                />
+                <circle cx="25" cy="69" r="5" fill="#F7D1B0" stroke="#141826" strokeWidth="2.2" />
+                {/* Cute tiny thumb */}
+                <ellipse cx="29" cy="68" rx="2" ry="1.6" fill="#F7D1B0" stroke="#141826" strokeWidth="1.6" />
+              </g>
+
+              {/* Layered anime artist cloak / capelet with vibrant orange trim */}
               <path
-                d="M68 52 L90 38 L84 58 Z"
-                fill="#FCF9F3"
-                stroke="#0B1020"
-                strokeWidth="2.4"
+                d="M42 78 C36 85 33 93 34 102 C44 106 54 102 60 100 C66 102 76 106 86 102 C87 93 84 85 78 78 Z"
+                fill="url(#chibiCape)"
+                stroke="#141826"
+                strokeWidth="2.6"
                 strokeLinejoin="round"
-                className="mascot-wing-r"
+              />
+              {/* Orange inner-edge cloak highlight trim */}
+              <path
+                d="M35 98 C44 101 54 98 60 96 C66 98 76 101 85 98"
+                stroke="#FF6B2C"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+              />
+              {/* Neck center split + brass clasp */}
+              <path d="M55 79 L60 92 L65 79" fill="#1D2436" stroke="#141826" strokeWidth="2" />
+              <circle cx="60" cy="83" r="3" fill="#FACC15" stroke="#141826" strokeWidth="1.6" />
+
+              {/* Right arm holding tiny glowing golden G-pen nib */}
+              <g>
+                <path
+                  d="M77 82 C86 85 92 89 94 96 C90 99 86 99 83 96 C80 93 78 89 75 87 Z"
+                  fill="#28365C"
+                  stroke="#141826"
+                  strokeWidth="2.4"
+                  strokeLinejoin="round"
+                />
+                <circle cx="91" cy="95" r="4.6" fill="#F7D1B0" stroke="#141826" strokeWidth="2.2" />
+                {/* Cute diagonal manga G-pen held in hand */}
+                <g transform="translate(95, 92) rotate(32)">
+                  <rect x="-2" y="-16" width="4" height="22" rx="1.5" fill="#1B2547" stroke="#141826" strokeWidth="1.8" />
+                  <path d="M-2.8 -15 L0 -25 L2.8 -15 Z" fill="#FACC15" stroke="#141826" strokeWidth="1.8" strokeLinejoin="round" />
+                </g>
+              </g>
+
+              {/* Cozy wrapped orange scarf collar around neck */}
+              <path
+                d="M41 72 C48 77 72 77 79 72 C82 76 81 82 74 84 C65 86 55 86 46 84 C39 82 38 76 41 72 Z"
+                fill="#FF6B2C"
+                stroke="#141826"
+                strokeWidth="2.5"
+                strokeLinejoin="round"
+              />
+              <path d="M45 78 C55 81 65 81 75 78" stroke="#D94E18" strokeWidth="1.8" strokeLinecap="round" />
+
+              {/* === NECK & PROPER ANIME CHIBI HEAD === */}
+              <rect x="54" y="68" width="12" height="9" rx="3" fill="#E2AD86" stroke="#141826" strokeWidth="2.2" />
+
+              {/* Anime side ears */}
+              <path
+                d="M32 50 C26 48 25 57 31 61 C33 62 34 61 35 59 Z"
+                fill="#F7D1B0"
+                stroke="#141826"
+                strokeWidth="2.4"
+              />
+              <path
+                d="M88 50 C94 48 95 57 89 61 C87 62 86 61 85 59 Z"
+                fill="#F7D1B0"
+                stroke="#141826"
+                strokeWidth="2.4"
               />
 
-              {/* Little round magical body */}
-              <ellipse cx="50" cy="58" rx="22" ry="20" fill="#FCF9F3" stroke="#0B1020" strokeWidth="3" />
-              {/* Cozy orange scarf collar */}
-              <path d="M31 64 Q50 72 69 64 Q67 74 50 76 Q33 74 31 64 Z" fill="#FF6B2C" stroke="#0B1020" strokeWidth="2.4" />
-
-              {/* Wizard / Manga-Artist Beret Hat */}
+              {/* Soft rounded chibi jawline & face */}
               <path
-                d="M24 44 Q48 16 78 36 Q64 46 24 44 Z"
-                fill="#1B2547"
-                stroke="#0B1020"
+                d="M32 45 C32 27 44 21 60 21 C76 21 88 27 88 45 C88 61 75 72 60 73 C45 72 32 61 32 45 Z"
+                fill="#F7D1B0"
+                stroke="#141826"
                 strokeWidth="2.8"
                 strokeLinejoin="round"
               />
-              <path d="M27 42 Q49 48 73 39" stroke="#FACC15" strokeWidth="3.2" strokeLinecap="round" />
-              {/* Golden ink-nib bobble on hat tip */}
-              <circle cx="52" cy="22" r="4.5" fill="#FACC15" stroke="#0B1020" strokeWidth="2.2" />
+              {/* Soft peach shadow right beneath hair bangs */}
+              <path d="M35 38 C46 43 74 43 85 38 L85 30 L35 30 Z" fill="#E8B994" fillOpacity="0.65" />
 
-              {/* Rosy cheeks */}
-              <ellipse cx="38" cy="58" rx="4" ry="2.2" fill="#FB7185" fillOpacity="0.65" />
-              <ellipse cx="62" cy="58" rx="4" ry="2.2" fill="#FB7185" fillOpacity="0.65" />
+              {/* Soft rosy anime blush marks */}
+              <ellipse cx="41" cy="59" rx="5.5" ry="2.8" fill="#FB7185" fillOpacity="0.48" />
+              <ellipse cx="79" cy="59" rx="5.5" ry="2.8" fill="#FB7185" fillOpacity="0.48" />
+              <path d="M39 58 L40 60 M42.5 58 L43.5 60" stroke="#E11D48" strokeOpacity="0.55" strokeWidth="1.2" strokeLinecap="round" />
+              <path d="M77 58 L78 60 M80.5 58 L81.5 60" stroke="#E11D48" strokeOpacity="0.55" strokeWidth="1.2" strokeLinecap="round" />
 
-              {/* Expressive Eyes */}
+              {/* === EXPRESSIVE GLOSSY ANIME EYES === */}
               {mood === 'happy' && (
                 <>
-                  <path d="M39 53 Q43 47 47 53" stroke="#0B1020" strokeWidth="3" strokeLinecap="round" />
-                  <path d="M53 53 Q57 47 61 53" stroke="#0B1020" strokeWidth="3" strokeLinecap="round" />
+                  <path d="M39 53 C42 46 50 46 53 53" stroke="#141826" strokeWidth="3.4" strokeLinecap="round" />
+                  <path d="M67 53 C70 46 78 46 81 53" stroke="#141826" strokeWidth="3.4" strokeLinecap="round" />
                 </>
               )}
               {mood === 'blink' && (
                 <>
-                  <path d="M39 52 H47" stroke="#0B1020" strokeWidth="3" strokeLinecap="round" />
-                  <path d="M53 52 H61" stroke="#0B1020" strokeWidth="3" strokeLinecap="round" />
+                  <path d="M39 52 C43 54 49 54 53 52" stroke="#141826" strokeWidth="3" strokeLinecap="round" />
+                  <path d="M67 52 C71 54 77 54 81 52" stroke="#141826" strokeWidth="3" strokeLinecap="round" />
                 </>
               )}
               {mood === 'surprised' && (
                 <>
-                  <circle cx="43" cy="52" r="4.2" fill="#FCF9F3" stroke="#0B1020" strokeWidth="2.4" />
-                  <circle cx="43" cy="52" r="1.8" fill="#0B1020" />
-                  <circle cx="57" cy="52" r="4.2" fill="#FCF9F3" stroke="#0B1020" strokeWidth="2.4" />
-                  <circle cx="57" cy="52" r="1.8" fill="#0B1020" />
+                  <ellipse cx="46" cy="51" rx="6.5" ry="7.2" fill="#FFFFFF" stroke="#141826" strokeWidth="2.5" />
+                  <circle cx="46" cy="51" r="3" fill="#141826" />
+                  <circle cx="47.4" cy="49.2" r="1.3" fill="#FFFFFF" />
+                  <ellipse cx="74" cy="51" rx="6.5" ry="7.2" fill="#FFFFFF" stroke="#141826" strokeWidth="2.5" />
+                  <circle cx="74" cy="51" r="3" fill="#141826" />
+                  <circle cx="75.4" cy="49.2" r="1.3" fill="#FFFFFF" />
                 </>
               )}
               {mood === 'normal' && (
                 <>
-                  <circle cx="43" cy="52" r="3.4" fill="#0B1020" />
-                  <circle cx="44.2" cy="50.7" r="1.2" fill="#FCF9F3" />
-                  <circle cx="57" cy="52" r="3.4" fill="#0B1020" />
-                  <circle cx="58.2" cy="50.7" r="1.2" fill="#FCF9F3" />
+                  {/* Left Glossy Amber Anime Eye */}
+                  <g transform="translate(46, 51)">
+                    <ellipse cx="0" cy="0" rx="6.8" ry="7.4" fill="#FFFFFF" stroke="#141826" strokeWidth="2" />
+                    <ellipse cx="0" cy="0.6" rx="5.2" ry="6.2" fill="url(#chibiEye)" />
+                    <ellipse cx="0" cy="-0.4" rx="2.6" ry="3.2" fill="#1D120C" />
+                    {/* Dual crisp anime catchlights */}
+                    <circle cx="-2" cy="-2.8" r="2" fill="#FFFFFF" />
+                    <circle cx="2.2" cy="2.6" r="1.1" fill="#FFFFFF" fillOpacity="0.9" />
+                    {/* Thick expressive upper eyelash */}
+                    <path d="M-7.2 -2.6 C-3 -8.2 4 -8.2 7.2 -2.2" stroke="#141826" strokeWidth="3.2" strokeLinecap="round" />
+                  </g>
+                  {/* Right Glossy Amber Anime Eye */}
+                  <g transform="translate(74, 51)">
+                    <ellipse cx="0" cy="0" rx="6.8" ry="7.4" fill="#FFFFFF" stroke="#141826" strokeWidth="2" />
+                    <ellipse cx="0" cy="0.6" rx="5.2" ry="6.2" fill="url(#chibiEye)" />
+                    <ellipse cx="0" cy="-0.4" rx="2.6" ry="3.2" fill="#1D120C" />
+                    <circle cx="-2" cy="-2.8" r="2" fill="#FFFFFF" />
+                    <circle cx="2.2" cy="2.6" r="1.1" fill="#FFFFFF" fillOpacity="0.9" />
+                    <path d="M-7.2 -2.2 C-4 -8.2 3 -8.2 7.2 -2.6" stroke="#141826" strokeWidth="3.2" strokeLinecap="round" />
+                  </g>
                 </>
               )}
 
-              {/* Cute mouth */}
+              {/* Subtle anime eyebrows */}
+              <path d="M40 41 C43 39 48 39 51 40.5" stroke="#1D223D" strokeWidth="2" strokeLinecap="round" />
+              <path d="M69 40.5 C72 39 77 39 80 41" stroke="#1D223D" strokeWidth="2" strokeLinecap="round" />
+
+              {/* Tiny anime nose dot & cute expression mouth */}
+              <path d="M59.6 56 L60.6 57.4" stroke="#B77D59" strokeWidth="1.5" strokeLinecap="round" />
               {mood === 'surprised' ? (
-                <circle cx="50" cy="60" r="2.2" fill="#0B1020" />
+                <ellipse cx="60" cy="63.5" rx="2.6" ry="3.2" fill="#E11D48" stroke="#141826" strokeWidth="1.6" />
+              ) : mood === 'happy' ? (
+                <path d="M54.5 61.5 C57 67 63 67 65.5 61.5 Z" fill="#FB7185" stroke="#141826" strokeWidth="1.8" strokeLinejoin="round" />
               ) : (
-                <path d="M46 58 Q50 62 54 58" stroke="#0B1020" strokeWidth="2.2" strokeLinecap="round" />
+                <path d="M55.5 62.2 C58 65 62 65 64.5 62.2" stroke="#141826" strokeWidth="2" strokeLinecap="round" />
               )}
 
-              {/* Tiny floating magic gold pen nib beside sprite */}
-              <g className="mascot-nib" transform="translate(76, 62) rotate(28)">
-                <path d="M0 0 L6 14 L0 18 L-6 14 Z" fill="#FACC15" stroke="#0B1020" strokeWidth="2" />
-                <line x1="0" y1="0" x2="0" y2="10" stroke="#0B1020" strokeWidth="1.6" />
+              {/* === LAYERED TOUSLED ANIME HAIR + BOUNCING AHOGE === */}
+              <g>
+                {/* Main sweeping hair dome & side spikes */}
+                <path
+                  d="M27 49 C22 40 24 27 34 20 C42 13 55 11 67 13 C80 14 91 21 95 34 C97 41 96 47 93 52
+                     L90 43 C89 48 87 52 84 55 L82 40 C78 44 74 47 69 49 L68 35 C63 41 59 45 55 48
+                     L56 34 C51 40 46 44 41 47 L42 36 C37 42 34 48 33 54 L29 45 Z"
+                  fill="url(#chibiHair)"
+                  stroke="#141826"
+                  strokeWidth="2.6"
+                  strokeLinejoin="round"
+                />
+                {/* Classic anime halo highlight band across hair */}
+                <path
+                  d="M36 27 C47 21 71 21 83 27"
+                  stroke="#7480C4"
+                  strokeOpacity="0.65"
+                  strokeWidth="3.6"
+                  strokeLinecap="round"
+                />
+                {/* Orange mini hairpin clip for BrainToon accent! */}
+                <rect x="74" y="29" width="11" height="3.6" rx="1.8" transform="rotate(14 74 29)" fill="#FF6B2C" stroke="#141826" strokeWidth="1.6" />
               </g>
+
+              {/* Adorable bouncing ahoge hair tuft on crown */}
+              <path
+                d="M57 13 C53 4 64 2 69 6 C65 7 62 9 62 13"
+                fill="#2F3660"
+                stroke="#141826"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="mascot-ahoge"
+              />
             </svg>
           </div>
         </button>
