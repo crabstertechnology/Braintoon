@@ -30,7 +30,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="paper-grain relative bg-paper-100 py-24 text-bt-ink md:py-32"
+      className="paper-grain cv-auto relative bg-paper-100 py-24 text-bt-ink md:py-32"
     >
       <div className="mx-auto max-w-[1400px] px-5 md:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
@@ -52,10 +52,10 @@ export function AboutSection() {
 
           {/* Right Supplied BrainToon Universe Illustration */}
           <motion.div
-            initial={{ opacity: 0, y: 24, rotate: 1 }}
-            whileInView={{ opacity: 1, y: 0, rotate: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6"
           >
             <div className="overflow-hidden rounded-3xl border-2 border-midnight-900 bg-midnight-900 p-2 shadow-[10px_10px_0_#FF6B2C]">

@@ -52,10 +52,10 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
         scrolled
-          ? 'border-b border-white/10 bg-midnight-950/88 py-2.5 backdrop-blur-xl shadow-lg shadow-black/25'
-          : 'bg-gradient-to-b from-midnight-950/80 via-midnight-950/35 to-transparent py-4'
+          ? 'border-b border-white/10 bg-midnight-950/95 py-2.5 shadow-md shadow-black/30'
+          : 'bg-gradient-to-b from-midnight-950/88 via-midnight-950/45 to-transparent py-4'
       }`}
     >
       <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-5 md:px-8">
@@ -79,7 +79,7 @@ export function Navbar() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-1 rounded-full border border-white/10 bg-midnight-900/65 px-2 py-1.5 backdrop-blur-md xl:flex"
+          className="hidden items-center gap-1 rounded-full border border-white/12 bg-midnight-900/90 px-2 py-1.5 xl:flex"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.href.slice(1);
@@ -132,7 +132,7 @@ export function Navbar() {
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.22 }}
             aria-label="Mobile navigation"
-            className="border-b border-white/10 bg-midnight-950/95 px-5 pb-6 pt-3 backdrop-blur-xl xl:hidden"
+            className="border-b border-white/10 bg-midnight-950/98 px-5 pb-6 pt-3 xl:hidden"
           >
             <div className="grid grid-cols-2 gap-2">
               {NAV_ITEMS.map((item) => (

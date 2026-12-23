@@ -28,7 +28,7 @@ export function DpiitSection({ onOpenLightbox }: DpiitSectionProps) {
   return (
     <section
       id="dpiit-recognition"
-      className="paper-grain relative bg-paper-100 py-24 text-bt-ink md:py-32"
+      className="paper-grain cv-auto relative bg-paper-100 py-24 text-bt-ink md:py-32"
     >
       <div className="mx-auto max-w-[1400px] px-5 md:px-8">
         <div className="grid gap-10 rounded-[2rem] border-2 border-midnight-900 bg-paper-50 p-6 shadow-[10px_10px_0_#0B1020] md:p-10 lg:grid-cols-12 lg:items-center">
@@ -114,7 +114,7 @@ export function DpiitSection({ onOpenLightbox }: DpiitSectionProps) {
                 loading="lazy"
                 className="w-full rounded-xl object-contain transition duration-500 group-hover:scale-[1.02]"
               />
-              <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-midnight-950/85 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-paper-50 backdrop-blur transition group-hover:bg-bt-orange group-hover:text-midnight-950">
+              <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-midnight-950/92 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-paper-50 transition-colors group-hover:bg-bt-orange group-hover:text-midnight-950">
                 <FileBadge className="h-3.5 w-3.5" />
                 Inspect Fullscreen
               </span>

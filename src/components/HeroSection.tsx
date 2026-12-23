@@ -1,12 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDownRight, BookOpen, Compass } from 'lucide-react';
 import { HERO_ART } from '../data/portfolioData';
 import { AnimatedAnimeCharacter } from './AnimatedAnimeCharacter';
-
-gsap.registerPlugin(ScrollTrigger);
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -68,54 +64,36 @@ export function HeroSection() {
     };
   }, []);
 
-  // GSAP ScrollTrigger cinematic camera parallax (desktop only for clean mobile scrolling)
+  // Zero-library rAF translate3d parallax (desktop only, zero scale/opacity repaints!)
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
-      mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
-        if (bgRef.current) {
-          gsap.to(bgRef.current, {
-            yPercent: 18,
-            scale: 1.12,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top top',
-              end: 'bottom top',
-              scrub: 0.7,
-            },
-          });
-        }
-        if (charRef.current) {
-          gsap.to(charRef.current, {
-            yPercent: -10,
-            xPercent: 4,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top top',
-              end: 'bottom top',
-              scrub: 0.6,
-            },
-          });
-        }
-        if (textRef.current) {
-          gsap.to(textRef.current, {
-            yPercent: -22,
-            opacity: 0.15,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top top',
-              end: '85% top',
-              scrub: 0.5,
-            },
-          });
-        }
-      });
-    }, sectionRef);
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || window.innerWidth < 1024) return;
 
-    return () => ctx.revert();
+    let rafId = 0;
+    const update = () => {
+      rafId = 0;
+      const y = window.scrollY;
+      const vh = window.innerHeight || 900;
+      if (y > vh * 1.2) return; // Skip completely once scrolled past hero
+      if (bgRef.current) {
+        bgRef.current.style.transform = `translate3d(0, ${(y * 0.2).toFixed(1)}px, 0)`;
+      }
+      if (charRef.current) {
+        charRef.current.style.transform = `translate3d(${(y * 0.03).toFixed(1)}px, ${(-y * 0.09).toFixed(1)}px, 0)`;
+      }
+      if (textRef.current) {
+        textRef.current.style.transform = `translate3d(0, ${(-y * 0.14).toFixed(1)}px, 0)`;
+      }
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   return (
@@ -127,7 +105,7 @@ export function HeroSection() {
       {/* Layer 1: Painted Anime World Background */}
       <div
         ref={bgRef}
-        className="absolute inset-0 z-0 origin-center scale-[1.03] will-change-transform"
+        className="gpu-layer absolute inset-0 z-0 will-change-transform"
       >
         <img
           src={HERO_ART.world}
@@ -225,7 +203,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.08 }}
-            className="mb-4 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-midnight-950/65 px-3.5 py-1.5 backdrop-blur-md"
+            className="mb-4 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-midnight-950/88 px-3.5 py-1.5"
           >
             <span className="h-2 w-2 shrink-0 rounded-full bg-bt-orange" />
             <span className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-paper-100 sm:text-[11px]">
@@ -254,7 +232,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="block text-bt-orange drop-shadow-[0_6px_28px_rgba(255,107,44,0.35)]"
+              className="block text-bt-orange"
             >
               KNOWLEDGE.
             </motion.span>
@@ -295,7 +273,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.48 }}
-            className="mt-2 rounded-2xl border border-white/12 bg-midnight-950/68 p-4 text-sm font-light leading-relaxed text-paper-100/92 backdrop-blur-md sm:text-base lg:mt-6 lg:border-none lg:bg-transparent lg:p-0 lg:text-lg lg:backdrop-blur-none"
+            className="mt-2 rounded-2xl border border-white/12 bg-midnight-950/84 p-4 text-sm font-light leading-relaxed text-paper-100/92 sm:text-base lg:mt-6 lg:border-none lg:bg-transparent lg:p-0 lg:text-lg"
           >
             BrainToon builds visual experiences that bring ideas to life through stories, characters, worlds, comics, manga, illustration, learning content and animation.
           </motion.p>
@@ -316,7 +294,7 @@ export function HeroSection() {
             </a>
             <a
               href="#about"
-              className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl border-2 border-paper-50/45 bg-midnight-950/60 px-6 py-3.5 font-display text-xs font-extrabold uppercase tracking-[0.14em] text-paper-50 backdrop-blur-md transition hover:border-bt-blue hover:bg-bt-blue/15 hover:text-bt-blue sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl border-2 border-paper-50/45 bg-midnight-950/82 px-6 py-3.5 font-display text-xs font-extrabold uppercase tracking-[0.14em] text-paper-50 transition-colors hover:border-bt-blue hover:bg-bt-blue/15 hover:text-bt-blue sm:w-auto"
             >
               <Compass className="h-4 w-4" />
               Discover BrainToon

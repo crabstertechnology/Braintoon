@@ -6,7 +6,7 @@ export function CapabilitiesSection() {
   return (
     <section
       id="capabilities"
-      className="relative border-t border-white/10 bg-midnight-950 py-24 text-paper-50 md:py-32"
+      className="cv-auto relative border-t border-white/10 bg-midnight-950 py-24 text-paper-50 md:py-32"
     >
       <div className="mx-auto max-w-[1400px] px-5 md:px-8">
         <div className="grid gap-8 border-b border-white/10 pb-10 lg:grid-cols-12 lg:items-end">
@@ -32,8 +32,8 @@ export function CapabilitiesSection() {
               key={cap.number}
               initial={{ opacity: 0, y: 26 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.52, delay: Math.min((idx % 3) * 0.08, 0.2) }}
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ duration: 0.35 }}
               className="group flex flex-col overflow-hidden rounded-3xl border border-white/12 bg-midnight-900/90 transition hover:-translate-y-1.5 hover:border-white/30"
             >
               <div className="relative aspect-[4/3] overflow-hidden bg-midnight-800">

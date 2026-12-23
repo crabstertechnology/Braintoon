@@ -40,18 +40,25 @@
   }
 }
 
-/* Hand-drawn anime paper texture overlay (subtle grain, NOT dots/particles) */
+/* Clean warm paper surface (zero 6px radial-gradient rasterizer stall!) */
 .paper-grain {
-  background-image:
-    radial-gradient(rgba(23, 25, 35, 0.04) 0.5px, transparent 0.5px);
-  background-size: 6px 6px;
+  background-color: #f6f0e4;
 }
 
 .ink-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 56px 56px;
+  background-color: #070b16;
+}
+
+/* Safe offscreen rendering skip for below-the-fold sections */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 820px;
+}
+
+/* GPU compositor hint for static layered imagery */
+.gpu-layer {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
 }
 
 /* Anime speedline / diagonal panel accents (restrained) */
@@ -139,9 +146,9 @@
   inset: 0;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.25s ease;
   background: radial-gradient(
-    360px circle at var(--mx, 50%) var(--my, 50%),
+    300px circle at var(--mx, 50%) var(--my, 50%),
     var(--spot-color, rgba(255, 107, 44, 0.22)),
     transparent 65%
   );

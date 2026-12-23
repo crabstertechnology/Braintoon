@@ -39,7 +39,7 @@ export function ProofSection({ onOpenLightbox }: ProofSectionProps) {
   return (
     <section
       id="proof"
-      className="relative border-t border-white/10 bg-midnight-950 py-24 text-paper-50 md:py-32"
+      className="cv-auto relative border-t border-white/10 bg-midnight-950 py-24 text-paper-50 md:py-32"
     >
       <div className="mx-auto max-w-[1400px] px-5 md:px-8">
         {/* Header */}

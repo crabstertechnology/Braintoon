@@ -43,7 +43,7 @@ export function OutreachSection({ onOpenLightbox }: OutreachSectionProps) {
   return (
     <section
       id="outreach"
-      className="paper-grain relative bg-paper-100 py-24 text-bt-ink md:py-32"
+      className="paper-grain cv-auto relative bg-paper-100 py-24 text-bt-ink md:py-32"
     >
       <div className="mx-auto max-w-[1400px] px-5 md:px-8">
         {/* Header */}
@@ -86,12 +86,12 @@ export function OutreachSection({ onOpenLightbox }: OutreachSectionProps) {
                 type="button"
                 onClick={() => onOpenLightbox(lightboxSlides, index, 'School Outreach · 23 Feb 2026')}
                 aria-label="Open photograph fullscreen"
-                className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-midnight-950/75 text-paper-50 backdrop-blur transition hover:border-bt-orange hover:bg-bt-orange hover:text-midnight-950"
+                className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-midnight-950/90 text-paper-50 transition-colors hover:border-bt-orange hover:bg-bt-orange hover:text-midnight-950"
               >
                 <Maximize2 className="h-4 w-4" />
               </button>
 
-              <span className="absolute left-4 top-4 rounded-lg bg-midnight-950/80 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-paper-50 backdrop-blur">
+              <span className="absolute left-4 top-4 rounded-lg bg-midnight-950/90 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-paper-50">
                 Photo {String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
               </span>
             </div>

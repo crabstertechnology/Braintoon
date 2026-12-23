@@ -1,13 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Radio, Orbit, Compass, Cpu, Maximize2, ShieldCheck, Telescope, HelpCircle } from 'lucide-react';
 import { ORBIT_ZERO_ASSETS } from '../data/portfolioData';
 import { AnimatedAnimeCharacter } from './AnimatedAnimeCharacter';
 import type { LightboxSlide } from './LightboxModal';
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface OrbitZeroSectionProps {
   onOpenLightbox: (slides: LightboxSlide[], index: number, badge?: string) => void;
@@ -36,30 +32,34 @@ export function OrbitZeroSection({ onOpenLightbox }: OrbitZeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const envRef = useRef<HTMLDivElement>(null);
 
+  // Lightweight rAF translate3d parallax (only when section intersects viewport!)
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        if (envRef.current) {
-          gsap.fromTo(
-            envRef.current,
-            { yPercent: -6, scale: 1.06 },
-            {
-              yPercent: 10,
-              scale: 1.12,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: sectionRef.current,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: 0.8,
-              },
-            }
-          );
-        }
-      });
-    }, sectionRef);
-    return () => ctx.revert();
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || window.innerWidth < 1024) return;
+
+    let rafId = 0;
+    const update = () => {
+      rafId = 0;
+      const sec = sectionRef.current;
+      const env = envRef.current;
+      if (!sec || !env) return;
+      const rect = sec.getBoundingClientRect();
+      const vh = window.innerHeight || 900;
+      if (rect.bottom < 0 || rect.top > vh) return;
+      const p = (vh - rect.top) / (vh + rect.height);
+      const ty = (p - 0.5) * 70;
+      env.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0)`;
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    update();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   return (
@@ -78,7 +78,7 @@ export function OrbitZeroSection({ onOpenLightbox }: OrbitZeroSectionProps) {
 
       {/* Scenic Orbit Zero Environment Hero Band */}
       <div className="relative min-h-[720px] overflow-hidden border-b border-white/10">
-        <div ref={envRef} className="absolute inset-0 z-0 will-change-transform">
+        <div ref={envRef} className="gpu-layer absolute -inset-y-12 inset-x-0 z-0 will-change-transform">
           <img
             src={ORBIT_ZERO_ASSETS.environment}
             alt="Alien moon canyon beneath a massive ringed gas giant with a planetary relay dish"
@@ -108,7 +108,7 @@ export function OrbitZeroSection({ onOpenLightbox }: OrbitZeroSectionProps) {
         <div className="relative z-10 mx-auto grid max-w-[1400px] grid-cols-1 items-end gap-10 px-5 pb-0 pt-20 md:px-8 lg:grid-cols-12 lg:pt-28">
           {/* Left Copy */}
           <div className="pb-14 lg:col-span-7 lg:pb-20">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-bt-blue/40 bg-midnight-950/75 px-4 py-1.5 backdrop-blur-md">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-bt-blue/40 bg-midnight-950/90 px-4 py-1.5">
               <Radio className="h-3.5 w-3.5 text-bt-blue" />
               <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-bt-blue">
                 BrainToon Original Product · Interactive Visual Novel
@@ -132,7 +132,7 @@ export function OrbitZeroSection({ onOpenLightbox }: OrbitZeroSectionProps) {
               {['Space Science', 'Planetary Science', 'Interactive Storytelling', "Ren'Py", '3-Episode Prototype', '~10–15 min Runtime'].map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-lg border border-white/15 bg-midnight-950/75 px-3 py-1.5 font-mono text-[11px] font-medium text-paper-100 backdrop-blur-sm"
+                  className="rounded-lg border border-white/15 bg-midnight-950/90 px-3 py-1.5 font-mono text-[11px] font-medium text-paper-100"
                 >
                   {tag}
                 </span>
@@ -157,7 +157,7 @@ export function OrbitZeroSection({ onOpenLightbox }: OrbitZeroSectionProps) {
                       'Original Product Artwork'
                     )
                   }
-                  className="inline-flex items-center gap-2 rounded-xl border-2 border-white/25 bg-midnight-950/60 px-5 py-3 font-display text-xs font-extrabold uppercase tracking-[0.14em] text-paper-50 backdrop-blur-md transition hover:border-bt-orange hover:text-bt-orange"
+                  className="inline-flex items-center gap-2 rounded-xl border-2 border-white/25 bg-midnight-950/88 px-5 py-3 font-display text-xs font-extrabold uppercase tracking-[0.14em] text-paper-50 transition-colors hover:border-bt-orange hover:text-bt-orange"
                 >
                   <Maximize2 className="h-4 w-4" />
                   View Original Key Art

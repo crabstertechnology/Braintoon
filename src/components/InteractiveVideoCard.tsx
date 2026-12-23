@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Maximize2, Play, VolumeX } from 'lucide-react';
 
 interface InteractiveVideoCardProps {
@@ -15,11 +14,10 @@ interface InteractiveVideoCardProps {
 }
 
 /**
- * Awwwards-style interactive video card:
- * - Cursor-tracked 3D perspective tilt (±5°)
- * - Radial ambient spotlight glow (--mx, --my)
- * - Instant muted live looping video preview on hover (desktop)
- * - Safe async play/pause handling + zero autoplay blocking errors
+ * 60fps interactive video card:
+ * - Zero idle video decoders (video mounts only on hover)
+ * - Zero spring/blur overhead on scroll
+ * - GPU-composited hover scale & radial spotlight glow
  */
 export function InteractiveVideoCard({
   src,
@@ -36,39 +34,20 @@ export function InteractiveVideoCard({
   const videoRef = useRef<HTMLVideoElement>(null);
   const [hovering, setHovering] = useState(false);
 
-  const mx = useMotionValue(0.5);
-  const my = useMotionValue(0.5);
-  const rotateX = useSpring(useTransform(my, [0, 1], [5, -5]), { stiffness: 220, damping: 24 });
-  const rotateY = useSpring(useTransform(mx, [0, 1], [-5, 5]), { stiffness: 220, damping: 24 });
-
   const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const el = cardRef.current;
     if (!el || e.pointerType !== 'mouse') return;
     const rect = el.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
-    mx.set(px);
-    my.set(py);
-    el.style.setProperty('--mx', `${px * 100}%`);
-    el.style.setProperty('--my', `${py * 100}%`);
-  };
-
-  const handleEnter = () => {
-    setHovering(true);
-  };
-
-  const handleLeave = () => {
-    setHovering(false);
-    mx.set(0.5);
-    my.set(0.5);
+    el.style.setProperty('--mx', `${((e.clientX - rect.left) / rect.width) * 100}%`);
+    el.style.setProperty('--my', `${((e.clientY - rect.top) / rect.height) * 100}%`);
   };
 
   return (
-    <motion.div
+    <div
       ref={cardRef}
       onPointerMove={handleMove}
-      onPointerEnter={handleEnter}
-      onPointerLeave={handleLeave}
+      onPointerEnter={() => setHovering(true)}
+      onPointerLeave={() => setHovering(false)}
       onClick={onExpand}
       role="button"
       tabIndex={0}
@@ -78,13 +57,8 @@ export function InteractiveVideoCard({
           onExpand?.();
         }
       }}
-      style={{
-        rotateX,
-        rotateY,
-        transformPerspective: 1000,
-        ['--spot-color' as string]: spotColor,
-      }}
-      className={`spotlight-card group relative cursor-pointer overflow-hidden rounded-2xl border border-white/15 bg-midnight-900 text-left shadow-panel transition-colors hover:border-white/35 focus:outline-none focus:ring-2 focus:ring-bt-orange ${className}`}
+      style={{ ['--spot-color' as string]: spotColor }}
+      className={`spotlight-card group relative cursor-pointer overflow-hidden rounded-2xl border border-white/15 bg-midnight-900 text-left shadow-lg transition-transform duration-200 ease-out hover:-translate-y-1 hover:border-white/35 focus:outline-none focus:ring-2 focus:ring-bt-orange ${className}`}
     >
       <div className={`relative w-full overflow-hidden bg-black ${aspectClass}`}>
         {poster && (
@@ -93,13 +67,12 @@ export function InteractiveVideoCard({
             alt={title}
             loading="lazy"
             decoding="async"
-            className={`absolute inset-0 h-full w-full object-cover transition-transform duration-500 ${
+            className={`absolute inset-0 h-full w-full object-cover transition-transform duration-300 ${
               hovering ? 'scale-105' : 'scale-100'
             }`}
           />
         )}
 
-        {/* Lazy-mount video decoder ONLY during hover -> 0 idle GPU decoders while scrolling! */}
         {hovering && (
           <video
             ref={videoRef}
@@ -114,15 +87,14 @@ export function InteractiveVideoCard({
 
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight-950/92 via-midnight-950/20 to-midnight-950/40" />
 
-        {/* Top badges */}
         <div className="absolute inset-x-3.5 top-3.5 z-10 flex items-center justify-between gap-2">
           {badge && (
-            <span className="rounded-md border border-bt-yellow/45 bg-midnight-950/85 px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-bt-yellow backdrop-blur-md">
+            <span className="rounded-md border border-bt-yellow/45 bg-midnight-950/92 px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-bt-yellow">
               {badge}
             </span>
           )}
           <span
-            className={`ml-auto inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-midnight-950/80 px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-paper-50 backdrop-blur-md transition-opacity duration-300 ${
+            className={`ml-auto inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-midnight-950/92 px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-paper-50 transition-opacity duration-200 ${
               hovering ? 'opacity-100' : 'opacity-0'
             }`}
           >
@@ -131,20 +103,16 @@ export function InteractiveVideoCard({
           </span>
         </div>
 
-        {/* Center Play / Expand Orb */}
         <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
           <span
-            className={`flex h-14 w-14 items-center justify-center rounded-full border-2 border-paper-50/75 bg-midnight-950/65 text-paper-50 backdrop-blur-md transition-all duration-300 ${
-              hovering
-                ? 'scale-110 border-bt-orange bg-bt-orange text-midnight-950 shadow-[0_0_32px_rgba(255,107,44,0.55)]'
-                : 'scale-100'
+            className={`flex h-14 w-14 items-center justify-center rounded-full border-2 border-paper-50/80 bg-midnight-950/85 text-paper-50 transition-transform duration-200 ${
+              hovering ? 'scale-110 border-bt-orange bg-bt-orange text-midnight-950' : 'scale-100'
             }`}
           >
             <Play className="ml-0.5 h-5 w-5 fill-current" />
           </span>
         </div>
 
-        {/* Bottom glassmorphic info bar */}
         <div className="absolute inset-x-3.5 bottom-3.5 z-10 flex items-end justify-between gap-3">
           <div className="min-w-0">
             {kicker && (
@@ -156,11 +124,11 @@ export function InteractiveVideoCard({
               {title}
             </div>
           </div>
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-midnight-950/75 text-paper-50 backdrop-blur transition group-hover:border-bt-orange group-hover:bg-bt-orange group-hover:text-midnight-950">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-midnight-950/90 text-paper-50 transition-colors group-hover:border-bt-orange group-hover:bg-bt-orange group-hover:text-midnight-950">
             <Maximize2 className="h-3.5 w-3.5" />
           </span>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }

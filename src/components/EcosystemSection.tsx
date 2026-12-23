@@ -23,7 +23,7 @@ export function EcosystemSection() {
   return (
     <section
       id="ecosystem"
-      className="relative border-t border-white/10 bg-charcoal-950 py-24 text-paper-50 md:py-32"
+      className="cv-auto relative border-t border-white/10 bg-charcoal-950 py-24 text-paper-50 md:py-32"
     >
       <div className="mx-auto max-w-[1400px] px-5 md:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
@@ -94,7 +94,7 @@ export function EcosystemSection() {
                       borderColor: active ? n.color : 'rgba(255,255,255,0.2)',
                       boxShadow: active ? `0 0 28px ${n.color}55` : undefined,
                     }}
-                    className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-2xl border-2 px-3 py-2 text-center backdrop-blur-md transition-all duration-300 sm:px-4 sm:py-2.5 ${
+                    className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-2xl border-2 px-3 py-2 text-center transition-transform duration-200 sm:px-4 sm:py-2.5 ${
                       active
                         ? 'z-20 scale-110 bg-midnight-900 text-paper-50'
                         : 'z-10 bg-midnight-950/90 text-paper-200/80 hover:scale-105'
