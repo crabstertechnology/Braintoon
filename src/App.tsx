@@ -13,6 +13,7 @@ import { EcosystemSection } from './components/EcosystemSection';
 import { DpiitSection } from './components/DpiitSection';
 import { ContactSection } from './components/ContactSection';
 import { LightboxModal, type LightboxSlide } from './components/LightboxModal';
+import { ScrollMascot } from './components/ScrollMascot';
 import type { BookProject } from './data/portfolioData';
 
 export default function App() {
@@ -65,6 +66,9 @@ export default function App() {
         onClose={closeLightbox}
         onChangeIndex={changeLightboxIndex}
       />
+
+      {/* Playful touring comic-fact mascot (hides when reading a book or viewing fullscreen) */}
+      <ScrollMascot hidden={Boolean(activeBook) || lightbox.index !== null} />
     </div>
   );
 }
