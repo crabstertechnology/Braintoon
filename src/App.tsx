@@ -1,16 +1,12 @@
 import { useCallback, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { AboutSection } from './components/AboutSection';
+import { WhatWeDoSection } from './components/WhatWeDoSection';
 import { ArchiveSection } from './components/ArchiveSection';
 import { BookReader } from './components/BookReader';
-import { OrbitZeroSection } from './components/OrbitZeroSection';
-import { MotionGallerySection } from './components/MotionGallerySection';
-import { OutreachSection } from './components/OutreachSection';
-import { ProofSection } from './components/ProofSection';
-import { AboutSection } from './components/AboutSection';
-import { CapabilitiesSection } from './components/CapabilitiesSection';
-import { EcosystemSection } from './components/EcosystemSection';
-import { DpiitSection } from './components/DpiitSection';
+import { WorksSection } from './components/WorksSection';
+import { FeedbackSection } from './components/FeedbackSection';
 import { ContactSection } from './components/ContactSection';
 import { LightboxModal, type LightboxSlide } from './components/LightboxModal';
 import { ScrollMascot } from './components/ScrollMascot';
@@ -18,6 +14,7 @@ import type { BookProject } from './data/portfolioData';
 
 export default function App() {
   const [activeBook, setActiveBook] = useState<BookProject | null>(null);
+  const [bookPopupOpen, setBookPopupOpen] = useState(false);
   const [lightbox, setLightbox] = useState<{
     slides: LightboxSlide[];
     index: number | null;
@@ -41,18 +38,21 @@ export default function App() {
       <Navbar />
 
       <main>
+        {/* 01 — HOME */}
         <HeroSection />
-        <ArchiveSection onOpenBook={setActiveBook} />
-        <OrbitZeroSection onOpenLightbox={openLightbox} />
-        <MotionGallerySection onOpenLightbox={openLightbox} />
-        <OutreachSection onOpenLightbox={openLightbox} />
-        <ProofSection onOpenLightbox={openLightbox} />
+        {/* 02 — ABOUT US */}
         <AboutSection />
-        <CapabilitiesSection />
-        <EcosystemSection />
-        <DpiitSection onOpenLightbox={openLightbox} />
+        {/* 03 — WHAT WE DO */}
+        <WhatWeDoSection />
+        {/* 04 — OUR PRODUCTS */}
+        <ArchiveSection onOpenBook={setActiveBook} onPopupChange={setBookPopupOpen} />
+        {/* 05 — OUR WORK */}
+        <WorksSection onOpenLightbox={openLightbox} />
+        {/* FEEDBACK (Horizontal Auto-Scroll) */}
+        <FeedbackSection onOpenLightbox={openLightbox} />
       </main>
 
+      {/* 06 — CONTACT US, ENQUIRY */}
       <ContactSection />
 
       {/* Fullscreen Digital Book Reader for all 27 projects */}
@@ -67,8 +67,8 @@ export default function App() {
         onChangeIndex={changeLightboxIndex}
       />
 
-      {/* Playful touring comic-fact mascot (hides when reading a book or viewing fullscreen) */}
-      <ScrollMascot hidden={Boolean(activeBook) || lightbox.index !== null} />
+      {/* Touring BrainToon logo companion */}
+      <ScrollMascot hidden={Boolean(activeBook) || bookPopupOpen || lightbox.index !== null} />
     </div>
   );
 }

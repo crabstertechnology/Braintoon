@@ -105,17 +105,60 @@ function classifyBook(id: string, cat: string, title: string): BookProject['filt
   return 'educational';
 }
 
-export const BRAND_LOGO: string = withBase(extracted.logo);
+export const BRAND_LOGO: string = withBase('/assets/logo/braintoon-logo.png');
 export const HERO_SHOWCASE: string = withBase(extracted.heroFallback);
 export const DPIIT_CERT: string = withBase(extracted.dpiitCert);
 
-export const BOOKS: BookProject[] = extracted.books.map((b, idx) => ({
-  ...b,
-  cover: withBase(b.cover),
-  pages: b.pages.map((pg) => withBase(pg)),
-  filterGroup: classifyBook(b.id, b.category, b.title),
-  accent: ACCENTS[idx % ACCENTS.length],
-}));
+export const BUY_WHATSAPP_NUMBER = '919345359539';
+
+export function getProductBuyUrl(productTitle: string, editionId?: string): string {
+  const label = editionId ? `#${editionId} ${productTitle}` : productTitle;
+  const text = `Hi BrainToon, I would like to buy "${label}". Please share order and pricing details.`;
+  return `https://wa.me/${BUY_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+}
+
+export const WHAT_WE_DO_ITEMS = [
+  {
+    number: '01',
+    title: 'Educational Comics',
+    subtitle: 'Curriculum & Concept Storytelling',
+    description:
+      'Syllabus-aligned educomics, manga, and sequential narratives that transform science, history, mathematics, and civic lessons into engaging visual adventures.',
+    highlights: ['Multi-subject Educomics', 'Regional Languages', 'Active Visual Recall'],
+    image: withBase('/assets/art/cap-edu.webp'),
+    accent: '#FF6B2C',
+  },
+  {
+    number: '02',
+    title: 'Illustrations',
+    subtitle: 'Characters, Worlds & Editorial Art',
+    description:
+      'Expressive original characters, atmospheric environments, historical settings, and science visuals crafted to bring emotion, clarity, and identity to every page.',
+    highlights: ['Character Design', 'Worldbuilding Art', 'Science & Historical Visuals'],
+    image: withBase('/assets/art/cap-illustration.webp'),
+    accent: '#38BDF8',
+  },
+  {
+    number: '03',
+    title: 'Learning Products',
+    subtitle: 'Books, Editions & Visual Media',
+    description:
+      'Illustrated print and digital books, interactive story editions, and custom educational publications built for classrooms, institutions, and young readers.',
+    highlights: ['27 Illustrated Editions', 'Print & Digital Books', 'Custom Publications'],
+    image: withBase('/assets/art/cap-ip.webp'),
+    accent: '#FACC15',
+  },
+];
+
+export const BOOKS: BookProject[] = extracted.books
+  .filter((b) => b.id !== '03' && b.id !== '04')
+  .map((b, idx) => ({
+    ...b,
+    cover: withBase(b.cover),
+    pages: b.pages.map((pg) => withBase(pg)),
+    filterGroup: classifyBook(b.id, b.category, b.title),
+    accent: ACCENTS[idx % ACCENTS.length],
+  }));
 
 export const ORBIT_ZERO_ASSETS = {
   cover: withBase(extracted.orbitZero.cover),

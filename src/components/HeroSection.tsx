@@ -111,7 +111,7 @@ export function HeroSection() {
           src={HERO_ART.world}
           alt="BrainToon cliffside drafting observatory at twilight above drifting clouds"
           className="h-full w-full object-cover object-[72%_40%] sm:object-[70%_42%]"
-          fetchPriority="high"
+          decoding="sync"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-midnight-950/88 via-midnight-950/32 to-midnight-950/92 lg:bg-gradient-to-r lg:from-midnight-950/92 lg:via-midnight-950/58 lg:to-midnight-950/15" />
         <div className="absolute inset-0 bg-gradient-to-t from-midnight-950 via-transparent to-midnight-950/55" />
@@ -199,26 +199,14 @@ export function HeroSection() {
       >
         {/* Top Headline Block */}
         <div className="max-w-2xl">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.08 }}
-            className="mb-4 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-midnight-950/88 px-3.5 py-1.5"
-          >
-            <span className="h-2 w-2 shrink-0 rounded-full bg-bt-orange" />
-            <span className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-paper-100 sm:text-[11px]">
-              BrainToon Private Limited · World of Imagination
-            </span>
-          </motion.div>
-
-          <h1 className="hero-title-mobile font-display text-[clamp(2.8rem,9.5vw,6.8rem)] font-extrabold leading-[0.89] tracking-[-0.03em] text-paper-50">
+          <h1 className="hero-title-mobile font-display text-[clamp(2.35rem,8vw,6.1rem)] font-extrabold leading-[0.89] tracking-[-0.03em] text-paper-50">
             <motion.span
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
               className="block"
             >
-              STORIES.
+              WORLD
             </motion.span>
             <motion.span
               initial={{ opacity: 0, y: 30 }}
@@ -226,7 +214,7 @@ export function HeroSection() {
               transition={{ duration: 0.65, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
               className="block text-stroke-paper"
             >
-              WORLDS.
+              OF
             </motion.span>
             <motion.span
               initial={{ opacity: 0, y: 30 }}
@@ -234,7 +222,7 @@ export function HeroSection() {
               transition={{ duration: 0.65, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
               className="block text-bt-orange"
             >
-              KNOWLEDGE.
+              IMAGINATION.
             </motion.span>
           </h1>
         </div>
@@ -275,21 +263,21 @@ export function HeroSection() {
             transition={{ duration: 0.6, delay: 0.48 }}
             className="mt-2 rounded-2xl border border-white/12 bg-midnight-950/84 p-4 text-sm font-light leading-relaxed text-paper-100/92 sm:text-base lg:mt-6 lg:border-none lg:bg-transparent lg:p-0 lg:text-lg"
           >
-            BrainToon builds visual experiences that bring ideas to life through stories, characters, worlds, comics, manga, illustration, learning content and animation.
+            BrainToon builds visual learning experiences—turning knowledge and ideas into educational comics, illustrations, and learning products.
           </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.6 }}
-            className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:mt-8 lg:gap-4"
+            className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:mt-7 lg:gap-4"
           >
             <a
-              href="#work"
+              href="#products"
               className="group inline-flex w-full items-center justify-center gap-2.5 rounded-xl border-2 border-bt-orange bg-bt-orange px-6 py-3.5 font-display text-xs font-extrabold uppercase tracking-[0.14em] text-midnight-950 shadow-[4px_4px_0_#FCF9F3] transition hover:-translate-x-0.5 hover:-translate-y-0.5 sm:w-auto"
             >
               <BookOpen className="h-4 w-4" />
-              Explore Our Work
+              Explore Products
               <ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
             </a>
             <a
@@ -297,7 +285,7 @@ export function HeroSection() {
               className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl border-2 border-paper-50/45 bg-midnight-950/82 px-6 py-3.5 font-display text-xs font-extrabold uppercase tracking-[0.14em] text-paper-50 transition-colors hover:border-bt-blue hover:bg-bt-blue/15 hover:text-bt-blue sm:w-auto"
             >
               <Compass className="h-4 w-4" />
-              Discover BrainToon
+              About Us
             </a>
           </motion.div>
 

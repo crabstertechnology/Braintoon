@@ -1,17 +1,15 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
-import { BRAND_LOGO } from '../data/portfolioData';
+import { BRAND_LOGO, BOOKS } from '../data/portfolioData';
 
 const NAV_ITEMS = [
-  { href: '#work', label: 'Archive' },
-  { href: '#orbit-zero', label: 'Orbit Zero' },
-  { href: '#motion', label: 'Motion' },
-  { href: '#outreach', label: 'Outreach' },
-  { href: '#proof', label: 'Proof' },
-  { href: '#about', label: 'About' },
-  { href: '#capabilities', label: 'Craft' },
-  { href: '#dpiit-recognition', label: 'DPIIT' },
+  { href: '#home', label: 'Home' },
+  { href: '#about', label: 'About Us' },
+  { href: '#what-we-do', label: 'What We Do' },
+  { href: '#products', label: 'Products' },
+  { href: '#work', label: 'Our Work' },
+  { href: '#feedback', label: 'Feedback' },
   { href: '#contact', label: 'Contact' },
 ];
 
@@ -79,7 +77,7 @@ export function Navbar() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-1 rounded-full border border-white/12 bg-midnight-900/90 px-2 py-1.5 xl:flex"
+          className="relative z-0 hidden items-center gap-1 rounded-full border border-white/12 bg-midnight-900/90 px-2 py-1.5 xl:flex"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.href.slice(1);
@@ -89,7 +87,7 @@ export function Navbar() {
                 href={item.href}
                 className={`relative rounded-full px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.1em] transition ${
                   isActive
-                    ? 'text-midnight-950'
+                    ? 'font-bold text-midnight-950'
                     : 'text-paper-100/80 hover:text-paper-50'
                 }`}
               >
@@ -97,10 +95,10 @@ export function Navbar() {
                   <motion.span
                     layoutId="nav-active-pill"
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 -z-10 rounded-full bg-bt-orange"
+                    className="absolute inset-0 z-0 rounded-full bg-bt-orange"
                   />
                 )}
-                {item.label}
+                <span className="relative z-10">{item.label}</span>
               </a>
             );
           })}
@@ -108,10 +106,10 @@ export function Navbar() {
 
         <div className="flex items-center gap-3">
           <a
-            href="#work"
+            href="#products"
             className="hidden rounded-full border border-bt-orange/60 bg-bt-orange/15 px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-bt-orange transition hover:bg-bt-orange hover:text-midnight-950 sm:inline-flex"
           >
-            27 Books
+            {BOOKS.length} Products
           </a>
           <button
             type="button"
